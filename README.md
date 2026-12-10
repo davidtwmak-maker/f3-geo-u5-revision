@@ -2,8 +2,9 @@
 
 Interactive online revision hub for **Po Leung Kuk Ngan Po Ling College — Form 3 Geography (Living with Natural Hazards: Plate Tectonics, Earthquakes, Mitigation & Unit 5.6)**.
 
-## Live Site
-- https://davidtwmak-maker.github.io/f3-geo-u5-revision/
+## Live Site & Walkthrough Video
+- **Interactive Revision Hub:** https://davidtwmak-maker.github.io/f3-geo-u5-revision/
+- **How-to-Use Video Guide (MP4):** https://davidtwmak-maker.github.io/f3-geo-u5-revision/F3_Geography_Revision_Hub_Walkthrough.mp4 *(also playable directly inside the site via the **▶ Video Guide** button)*
 
 ## Study Modes Included
 - **24 Active-Recall Flashcards** (`Space` to flip, `←`/`→` to navigate, mastery progress ring saved in browser)

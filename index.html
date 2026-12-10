@@ -347,6 +347,8 @@ kbd { padding: 1px 5px; border: 1px solid var(--border-strong); border-radius: 4
             <button id="clearSearch" class="clear-btn hidden" type="button" aria-label="Clear search">&times;</button>
           </div>
 
+          <button id="videoGuideBtn" class="btn btn-sm" type="button" title="Watch 2-min How-to-Use Video Guide" style="border-radius:999px;white-space:nowrap;">&#9654; Video Guide</button>
+
           <button id="progressBtn" class="progress-pill" type="button" aria-label="View revision progress">
             <span class="progress-ring-wrap" aria-hidden="true">
               <svg viewBox="0 0 36 36" class="ring-svg">
@@ -412,6 +414,26 @@ kbd { padding: 1px 5px; border: 1px solid var(--border-strong); border-radius: 4
       <div class="modal-footer">
         <button id="resetProgressBtn" class="btn btn-danger-ghost" type="button">Reset All Progress</button>
         <button id="doneProgressBtn" class="btn btn-primary" type="button">Back to Study</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Guide Modal -->
+  <div id="videoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-card" style="max-width:860px;">
+      <div class="modal-header">
+        <h2 id="videoModalTitle">How to Use the F3 Geography Revision Hub (2-Min Guide)</h2>
+        <button id="closeVideoModal" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" style="padding:14px;">
+        <video id="guideVideoPlayer" controls playsinline preload="metadata" style="width:100%;border-radius:10px;background:#0f1623;display:block;">
+          <source src="F3_Geography_Revision_Hub_Walkthrough.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+      <div class="modal-footer">
+        <a href="F3_Geography_Revision_Hub_Walkthrough.mp4" download class="btn btn-sm">Download Video (.mp4)</a>
+        <button id="doneVideoBtn" class="btn btn-primary" type="button">Start Revising!</button>
       </div>
     </div>
   </div>
@@ -1299,6 +1321,16 @@ window.GEO_DATA = {
   $("#progressBtn").addEventListener("click", openProgressModal);
   $("#closeProgressModal").addEventListener("click", () => $("#progressModal").classList.add("hidden"));
   $("#doneProgressBtn").addEventListener("click", () => $("#progressModal").classList.add("hidden"));
+
+  function closeVideoModal() {
+    $("#videoModal").classList.add("hidden");
+    const v = $("#guideVideoPlayer");
+    if (v) v.pause();
+  }
+  $("#videoGuideBtn").addEventListener("click", () => $("#videoModal").classList.remove("hidden"));
+  $("#closeVideoModal").addEventListener("click", closeVideoModal);
+  $("#doneVideoBtn").addEventListener("click", closeVideoModal);
+  $("#videoModal").addEventListener("click", (e) => { if (e.target.id === "videoModal") closeVideoModal(); });
   $("#resetProgressBtn").addEventListener("click", () => {
     if (confirm("Reset all your F3 Geography revision progress?")) {
       const th = progress.theme;
