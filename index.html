@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F3 Geography — Units 5.5 &amp; 5.6 Interactive Revision Hub</title>
+  <meta name="description" content="Interactive F3 Geography online revision hub for Po Leung Kuk Ngan Po Ling College: Living with Natural Hazards (Plate Tectonics, Earthquakes, Mitigation &amp; Unit 5.6)." />
+  <style>
+/* F3 Geography Units 5.5 & 5.6 Interactive Revision Hub
+   Editorial Cartographic Aesthetic — Matching F6 HKDSE Study Studio */
+:root {
+  --bg: #f6f5f0;
+  --surface: #ffffff;
+  --surface-subtle: #f1f3f6;
+  --surface-tint: #eef3f9;
+  --ink: #14223b;
+  --ink-secondary: #42526b;
+  --ink-muted: #64748b;
+  --border: #dde2ea;
+  --border-strong: #c5cedb;
+  --accent: #1b365d;
+  --accent-hover: #132847;
+  --accent-soft: #e7eef7;
+  --emerald: #157347;
+  --emerald-bg: #ecf9f2;
+  --amber: #b45309;
+  --amber-bg: #fef7e6;
+  --crimson: #b42318;
+  --crimson-bg: #fef2f2;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.1);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Noto Sans TC", "PingFang HK", Roboto, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0f1623;
+  --surface: #172133;
+  --surface-subtle: #1e2a40;
+  --surface-tint: #1b2a42;
+  --ink: #eef2f8;
+  --ink-secondary: #c0ccde;
+  --ink-muted: #8e9eb7;
+  --border: #2a3952;
+  --border-strong: #3a4c6b;
+  --accent: #5b9cf5;
+  --accent-hover: #7bb0f8;
+  --accent-soft: #1d3150;
+  --emerald: #34d399;
+  --emerald-bg: #122d26;
+  --amber: #fbbf24;
+  --amber-bg: #2e2412;
+  --crimson: #f87171;
+  --crimson-bg: #31171b;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans); font-size: 15px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.hidden { display: none !important; }
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Masthead */
+.masthead {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.masthead-inner {
+  max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  background: var(--accent); color: #fff; font-weight: 800; font-size: 13px;
+  letter-spacing: 0.04em; padding: 8px 11px; border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+.brand h1 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+.brand-sub { margin: 2px 0 0; font-size: 12px; color: var(--ink-muted); }
+
+.masthead-controls { display: flex; align-items: center; gap: 10px; flex: 1; justify-content: flex-end; min-width: 240px; }
+.search-wrap { position: relative; flex: 1; max-width: 340px; min-width: 160px; }
+.search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--ink-muted); pointer-events: none; }
+#globalSearch {
+  width: 100%; padding: 8px 30px 8px 34px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface-subtle);
+  color: var(--ink); font-size: 13.5px; outline: none; transition: border-color 0.15s, background 0.15s;
+}
+#globalSearch:focus { border-color: var(--accent); background: var(--surface); }
+.clear-btn {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  border: none; background: transparent; color: var(--ink-muted); font-size: 18px; cursor: pointer; padding: 0 4px;
+}
+
+.progress-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 6px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--ink); cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.progress-pill:hover { border-color: var(--accent); background: var(--surface-tint); }
+.progress-ring-wrap { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
+.ring-svg { width: 28px; height: 28px; transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: var(--border); stroke-width: 3.5; }
+.ring-fill { fill: none; stroke: var(--emerald); stroke-width: 3.5; stroke-linecap: round; transition: stroke-dashoffset 0.35s ease; }
+.progress-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; font-size: 11px; color: var(--ink-muted); }
+.progress-text strong { font-size: 12.5px; color: var(--ink); }
+
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink); font-size: 16px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s, border-color 0.15s;
+}
+.icon-btn:hover { background: var(--surface-subtle); border-color: var(--accent); }
+
+/* Toolbar */
+.toolbar { background: var(--surface-subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.toolbar-inner {
+  max-width: 1180px; margin: 0 auto; padding: 8px 20px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.booklet-switch { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.booklet-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary);
+  padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; transition: all 0.15s;
+}
+.booklet-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.mode-nav { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; }
+.mode-tab {
+  border: none; background: transparent; color: var(--ink-secondary);
+  padding: 7px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+}
+.mode-tab:hover { background: var(--surface); color: var(--ink); }
+.mode-tab.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
+.tab-count {
+  font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+  background: var(--surface-subtle); color: var(--ink-muted);
+}
+.mode-tab.active .tab-count { background: var(--accent-soft); color: var(--accent); }
+
+/* Topic Filter Rail */
+.cp-rail { background: var(--surface); }
+.cp-rail-inner {
+  max-width: 1180px; margin: 0 auto; padding: 8px 20px;
+  display: flex; gap: 8px; overflow-x: auto; align-items: center;
+}
+.cp-chip {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary);
+  padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+}
+.cp-chip:hover { border-color: var(--border-strong); color: var(--ink); }
+.cp-chip.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.cp-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* Main Stage */
+.stage { flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 22px 20px 44px; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.section-head h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); }
+.section-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-secondary); }
+
+/* Buttons */
+.btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  padding: 7px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+}
+.btn:hover { border-color: var(--accent); background: var(--surface-tint); }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald); }
+.btn-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
+.btn-crimson { background: var(--crimson-bg); color: var(--crimson); border-color: var(--crimson); }
+.btn-danger-ghost { background: transparent; color: var(--crimson); border-color: transparent; }
+.btn-danger-ghost:hover { background: var(--crimson-bg); border-color: var(--crimson); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+/* Flashcards */
+.fc-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.fc-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.fc-pill {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary);
+  padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.fc-pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+.fc-stage { max-width: 780px; margin: 0 auto; }
+.fc-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); padding: 26px 28px; min-height: 310px;
+  display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.fc-card:hover { box-shadow: var(--shadow-lg); }
+.fc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px; background: var(--surface-subtle); color: var(--ink-secondary);
+}
+.fc-title { font-family: var(--font-serif); font-size: 22px; font-weight: 700; line-height: 1.3; margin: 6px 0 12px; white-space: pre-line; color: var(--ink); }
+.fc-question { font-size: 15.5px; color: var(--ink-secondary); white-space: pre-line; margin: 0; }
+.fc-hint { margin-top: 22px; font-size: 12.5px; color: var(--ink-muted); text-align: center; border-top: 1px dashed var(--border); padding-top: 12px; }
+
+.fc-section { padding: 12px 14px; border-radius: var(--radius-sm); margin-bottom: 10px; border-left: 3.5px solid var(--accent); background: var(--surface-subtle); }
+.fc-section.trap { border-left-color: var(--crimson); background: var(--crimson-bg); }
+.fc-section.cue { border-left-color: var(--emerald); background: var(--emerald-bg); }
+.fc-section-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; color: var(--ink-muted); }
+.fc-section.trap .fc-section-label { color: var(--crimson); }
+.fc-section.cue .fc-section-label { color: var(--emerald); }
+.fc-section p { margin: 0; font-size: 14px; color: var(--ink); white-space: pre-line; }
+
+.fc-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.fc-rate { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Matrices */
+.matrix-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); margin-bottom: 22px; overflow: hidden;
+}
+.matrix-head { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.matrix-head h3 { margin: 4px 0; font-size: 16.5px; color: var(--ink); }
+.matrix-head p { margin: 0; font-size: 13px; color: var(--ink-secondary); }
+.matrix-scroll { overflow-x: auto; }
+.matrix-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.matrix-table th, .matrix-table td {
+  padding: 11px 14px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+  text-align: left; vertical-align: top; white-space: pre-line;
+}
+.matrix-table th { background: var(--surface-subtle); font-weight: 700; color: var(--ink); font-size: 12.5px; }
+.matrix-table td:first-child { font-weight: 700; color: var(--ink); background: var(--surface-tint); min-width: 140px; }
+.matrix-tip { padding: 12px 20px; background: var(--amber-bg); font-size: 13px; color: var(--ink); border-top: 1px solid var(--border); }
+.matrix-tip strong { color: var(--amber); }
+
+/* Cards Grid (Compare, Drills, Traps, Upgrades) */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+.study-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm); padding: 18px; display: flex; flex-direction: column; gap: 10px;
+}
+.study-card.done { border-color: var(--emerald); }
+.study-title { font-weight: 700; font-size: 15px; color: var(--ink); margin: 0; }
+.study-body { font-size: 13.5px; color: var(--ink-secondary); margin: 0; white-space: pre-line; }
+.answer-box {
+  padding: 12px 14px; border-radius: var(--radius-sm); background: var(--emerald-bg);
+  border-left: 3px solid var(--emerald); font-size: 13.5px; color: var(--ink); white-space: pre-line;
+}
+.trap-quote {
+  padding: 11px 13px; border-radius: var(--radius-sm); background: var(--crimson-bg);
+  border-left: 3px solid var(--crimson); font-size: 13.5px; font-style: italic; color: var(--ink);
+}
+.weak-box {
+  padding: 11px 13px; border-radius: var(--radius-sm); background: var(--amber-bg);
+  border-left: 3px solid var(--amber); font-size: 13.5px; color: var(--ink);
+}
+.study-textarea {
+  width: 100%; min-height: 74px; padding: 9px 11px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink);
+  font-family: inherit; font-size: 13.5px; resize: vertical;
+}
+.study-textarea:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+.card-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+
+/* Workouts */
+.workout-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); padding: 20px 22px; margin-bottom: 18px;
+}
+.workout-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.timer-box {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px;
+  border-radius: 999px; background: var(--surface-subtle); border: 1px solid var(--border);
+  font-family: var(--font-mono); font-weight: 700; font-size: 14px;
+}
+.workout-q { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; margin: 6px 0 14px; color: var(--ink); }
+.step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.step-item label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-secondary); margin-bottom: 4px; }
+.checklist { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-tint); }
+.checklist label { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; cursor: pointer; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.55);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  max-width: 560px; width: 100%; box-shadow: var(--shadow-lg); overflow: hidden;
+}
+.modal-header, .modal-footer { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.modal-footer { border-bottom: none; border-top: 1px solid var(--border); }
+.modal-header h2 { margin: 0; font-size: 17px; }
+.modal-body { padding: 18px 20px; max-height: 68vh; overflow-y: auto; }
+.cp-stat-item { margin-bottom: 12px; }
+.cp-stat-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.cp-bar { height: 8px; border-radius: 999px; background: var(--surface-subtle); overflow: hidden; }
+.cp-bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
+
+/* Empty State & Footer */
+.empty-state { text-align: center; padding: 44px 20px; background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); color: var(--ink-muted); }
+.site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 12px 20px; font-size: 12px; color: var(--ink-muted); }
+.footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+kbd { padding: 1px 5px; border: 1px solid var(--border-strong); border-radius: 4px; font-family: var(--font-mono); font-size: 11px; background: var(--surface-subtle); }
+
+@media (max-width: 640px) {
+  .masthead-inner { padding: 10px 14px; }
+  .toolbar-inner, .cp-rail-inner, .stage { padding-left: 14px; padding-right: 14px; }
+  .fc-card { padding: 18px; min-height: 260px; }
+  .fc-title { font-size: 18px; }
+  .card-grid { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">F3 · U5</div>
+          <div>
+            <h1>F3 Geography Revision Hub</h1>
+            <p class="brand-sub">Po Leung Kuk Ngan Po Ling College &middot; Units 5.5 &amp; 5.6 Living with Natural Hazards</p>
+          </div>
+        </div>
+
+        <div class="masthead-controls">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.6 13.6L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input id="globalSearch" type="search" placeholder="Search concepts, cases (e.g. Ecuador, epicentre, base isolator)..." aria-label="Search revision content" />
+            <button id="clearSearch" class="clear-btn hidden" type="button" aria-label="Clear search">&times;</button>
+          </div>
+
+          <button id="progressBtn" class="progress-pill" type="button" aria-label="View revision progress">
+            <span class="progress-ring-wrap" aria-hidden="true">
+              <svg viewBox="0 0 36 36" class="ring-svg">
+                <circle cx="18" cy="18" r="15" class="ring-track"/>
+                <circle cx="18" cy="18" r="15" class="ring-fill" id="masteryRing" stroke-dasharray="94.25" stroke-dashoffset="94.25"/>
+              </svg>
+            </span>
+            <span class="progress-text">
+              <strong id="masteryPct">0%</strong>
+              <span>Mastered</span>
+            </span>
+          </button>
+
+          <button id="themeToggle" class="icon-btn" type="button" title="Toggle Light / Dark Reading Mode" aria-label="Toggle theme">
+            <span id="themeIcon" aria-hidden="true">&#9790;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-inner">
+          <div class="booklet-switch" role="tablist" aria-label="Select study focus">
+            <button class="booklet-btn active" data-booklet="all" role="tab" aria-selected="true">All (Parts A &amp; B)</button>
+            <button class="booklet-btn" data-booklet="concepts" role="tab" aria-selected="false">Part A: Core Concepts &amp; Impacts (DBQ a–b)</button>
+            <button class="booklet-btn" data-booklet="eval" role="tab" aria-selected="false">Part B: Mitigation, Evaluation &amp; Unit 5.6 (DBQ c–d)</button>
+          </div>
+
+          <nav class="mode-nav" aria-label="Study mode">
+            <button class="mode-tab active" data-mode="flashcards">Flashcards <span class="tab-count" id="cnt-flashcards">0</span></button>
+            <button class="mode-tab" data-mode="matrices">Reference Matrices <span class="tab-count" id="cnt-matrices">0</span></button>
+            <button class="mode-tab" data-mode="compare">Compare Pairs <span class="tab-count" id="cnt-compare">0</span></button>
+            <button class="mode-tab" data-mode="drills">Case Drills <span class="tab-count" id="cnt-drills">0</span></button>
+            <button class="mode-tab" data-mode="traps">Spot-the-Trap <span class="tab-count" id="cnt-traps">0</span></button>
+            <button class="mode-tab" data-mode="upgrades">Answer Upgrade <span class="tab-count" id="cnt-upgrades">0</span></button>
+            <button class="mode-tab" data-mode="workouts">Timed Workouts <span class="tab-count" id="cnt-workouts">0</span></button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="cp-rail">
+        <div class="cp-rail-inner" id="cpFilterBar" role="group" aria-label="Filter by F3 Unit 5 topic"></div>
+      </div>
+    </header>
+
+    <main class="stage" id="mainStage"></main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>F3 Geography &middot; Units 5.5 &amp; 5.6 Living with Natural Hazards (Earthquakes &amp; Tectonic Hazards)</span>
+        <span>Progress saves automatically in your browser &middot; Keyboard: <kbd>Space</kbd> Flip &middot; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> Prev/Next</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Progress Modal -->
+  <div id="progressModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="progressModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="progressModalTitle">Your F3 Geography Revision Progress</h2>
+        <button id="closeProgressModal" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="progressModalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="resetProgressBtn" class="btn btn-danger-ghost" type="button">Reset All Progress</button>
+        <button id="doneProgressBtn" class="btn btn-primary" type="button">Back to Study</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+window.GEO_DATA = {
+  meta: {
+    school: "Po Leung Kuk Ngan Po Ling College",
+    subject: "F3 Geography",
+    title: "Units 5.5 & 5.6 Interactive Revision Hub",
+    cps: [
+      { code: "T1", name: "Plate Tectonics & Distribution", short: "Tectonics", color: "#991B1B" },
+      { code: "T2", name: "Earthquake Impacts & MDC vs. LDC", short: "Impacts & Cases", color: "#1D4ED8" },
+      { code: "T3", name: "Mitigation Measures & Evaluation", short: "Mitigation", color: "#0F766E" },
+      { code: "T4", name: "Living in Hazard-Prone Areas (U5.6)", short: "Why People Stay", color: "#B45309" }
+    ]
+  },
+
+  matrices: {
+    concepts: [
+      {
+        code: "T1",
+        title: "T1 — PLATE TECTONICS, BOUNDARIES & EARTHQUAKE FORMATION",
+        subtitle: "Part A Foundation: Earth layers, crust types, three plate boundaries, global distribution & the 5-step earthquake formation chain.",
+        color: "#991B1B",
+        headers: ["Core Topic", "Key Terms & Examples", "Exact Process / Mechanism (→)", "Classic F3 DBQ Trap"],
+        rows: [
+          ["Earth Layers &\nCrust Types",
+           "• Crust, Mantle, Core\n• Oceanic crust (thin, denser)\n• Continental crust (thick, less dense)",
+           "• Heat from the core creates convection currents in the mantle → drags lithospheric plates to move slowly over the mantle.",
+           "• TRAP: Continental crust is THICKER, NOT denser! Oceanic crust is denser and always subducts."],
+          ["Three Plate\nBoundaries",
+           "• Convergent (collide): Japan (Eurasian + Philippine), Ecuador (Nazca + South American)\n• Divergent (move apart): Mid-Atlantic Ridge\n• Transform (slide past): San Simeon / San Andreas (Pacific + North American)",
+           "• Convergent: plates collide → compression & subduction\n• Divergent: plates pull apart → tension\n• Transform: plates slide past each other → friction & shear stress",
+           "• TRAP: Always name the TWO SPECIFIC PLATES shown on the map — never just say 'two plates'!"],
+          ["Global\nDistribution",
+           "• Linear / belt-like pattern\n• Mainly along plate boundaries\n• Pacific Ring of Fire (e.g. western coasts of N & S America, Japan)",
+           "• Concentrated in narrow belts along plate margins; uneven distribution; very few earthquakes in stable plate interiors (e.g. Hong Kong).",
+           "• TRAP: When describing a map (2m), give BOTH the general pattern (uneven / linear belts) AND specific regions (e.g. western coast of Americas)."],
+          ["Earthquake\nFormation Chain\n(4–5 marks)",
+           "• Stress, rock layers, strength of rock, displacement, seismic waves, focus, epicentre",
+           "• Plates move (collide/slide) → stress applied to rock layers → energy builds up → exceeds strength of rock → rock suddenly breaks & displaces → stored energy released as seismic waves → ground shakes.",
+           "• TRAP: Missing 'exceeds strength of rock' or 'seismic waves' costs easy marks in a 4–5 mark formation question!"]
+        ],
+        tipTitle: "DBQ Part (a) Scoring Tip",
+        tipBody: "Link your formation answer directly to the map! Step 1: Name the two plates + boundary type (e.g. Eurasian & Philippine Plates collide at a convergent boundary). Steps 2–5: Stress → energy builds up → exceeds rock strength → rock breaks/displaces → seismic waves released."
+      },
+      {
+        code: "T2",
+        title: "T2 — EARTHQUAKE IMPACTS & WHY LOSSES DIFFER (MDC vs. LDC)",
+        subtitle: "Part A Comparison: Focus/epicentre, physical vs. human vulnerability factors, and real F3 case studies (Japan 2016, Ecuador 2016, San Simeon 2003).",
+        color: "#1D4ED8",
+        headers: ["Factor Group", "Key Indicators in DBQ Tables", "How It Increases Casualties / Damage (→)", "Real F3 Case Evidence"],
+        rows: [
+          ["Physical\nFactors",
+           "• Magnitude (Richter scale)\n• Depth of focus (shallow = worse)\n• Distance from epicentre\n• Time of occurrence (night vs. day)",
+           "• Higher magnitude → far more energy released → violent shaking.\n• Shallow focus / near epicentre → less energy absorbed before reaching surface.",
+           "• Ecuador 2016: M7.8 (stronger than Japan's M7.0) → 661 deaths vs. 49.\n• San Simeon 2003: M6.5, daytime (11:15 a.m.), >320 km from LA/SF → only 2 deaths."],
+          ["Economic\nDevelopment\n(MDC vs. LDC)",
+           "• GDP per capita (US$)\n• Scientists & engineers\n• Population protected by insurance (%)",
+           "• Low GDP per capita → government lacks capital & technology for warning systems, strict building codes, and well-equipped rescue teams.\n• Low insurance → slow financial recovery.",
+           "• Ecuador GDP/capita US$6,248 (~1/5 of Japan's US$32,477).\n• Place A (US$3,260, 5% insured) vs. Place B (US$38,780, 74% insured)."],
+          ["Building Quality\n& Enforcement",
+           "• Common building materials\n• Earthquake-proof building codes\n• Law enforcement",
+           "• Weak materials (stone, brick, wood, unreinforced concrete) + weak code enforcement → buildings collapse easily → traps & kills residents.",
+           "• Ecuador: ~7,000 buildings collapsed (~78× Japan's ~90).\n• Japan: strict steel & reinforced concrete codes."],
+          ["Population &\nPreparedness",
+           "• Population density (people/km²)\n• Earthquake drills & literacy rate\n• Years since last major quake",
+           "• High pop. density → more people exposed.\n• Rare drills / low literacy / long gap since last quake → low awareness, panic, poor evacuation.",
+           "• Ecuador: rare drills, 29-year gap (1987) vs. Japan's regular drills & 11-year gap (2005).\n• San Simeon: pop. only 445, 100% high-school education."]
+        ],
+        tipTitle: "DBQ Part (b) Scoring Tip",
+        tipBody: "NEVER just copy numbers from the table! Always do a quick comparison/ratio (e.g. 'about 1/5 of Japan's GDP', 'about 78 times more buildings collapsed') AND include BOTH physical and human factors for full marks."
+      }
+    ],
+    eval: [
+      {
+        code: "T3",
+        title: "T3 — MITIGATION MEASURES: PREVENTIVE, PROTECTIVE & REMEDIAL",
+        subtitle: "Part B Evaluation: How each measure reduces earthquake losses AND why a single measure has limitations (especially in LDCs).",
+        color: "#0F766E",
+        headers: ["Category", "Specific Measures", "How It Reduces Losses (Effectiveness)", "Limitations / Constraints (For 'Discuss')"],
+        rows: [
+          ["Preventive\n(Before quake)",
+           "• Land-use planning (avoid active faults & soft soil/liquefaction)\n• Strict building codes & inspection\n• Monitoring (seismographs, GPS)\n• Education, drills & emergency kits",
+           "• Keeps hospitals/schools on solid ground.\n• Raises public awareness so people react calmly & evacuate systematically.",
+           "• Earthquakes CANNOT be prevented or predicted accurately (exact time/place unknown).\n• Weak law enforcement & corruption in LDCs undermine building codes."],
+          ["Protective\n(During quake)",
+           "• Seismic resistance (steel frames, cross-bracing)\n• Seismic damping (dampers absorb energy)\n• Seismic isolation (rubber base isolators)\n• Retrofitting old buildings\n• Evacuation routes & open parks",
+           "• Prevents building collapse — directly tackles the #1 cause of earthquake deaths.\n• Clear routes guide people safely away from falling debris.",
+           "• Very expensive — LDCs lack capital/technology to build or retrofit nationwide.\n• Sudden shaking gives only seconds — people may not reach evacuation routes in time."],
+          ["Remedial\n(After quake)",
+           "• Well-trained rescue teams & equipment\n• Temporary shelters, water, food, medical aid\n• Foreign aid & disaster insurance",
+           "• Increases survival rate of trapped victims in the golden 72 hours.\n• Prevents secondary hazards (disease, homelessness) & speeds recovery.",
+           "• Damaged roads/bridges/power delay rescue teams.\n• LDCs rely heavily on foreign aid, which may arrive too late."]
+        ],
+        tipTitle: "DBQ Part (c) 'Discuss whether...' Formula",
+        tipBody: "A 4–5 mark 'Discuss whether...' question ALWAYS requires TWO SIDES: (1) Why the measure IS effective (link to the case data!), AND (2) Its limitations (cost in LDCs, suddenness of quakes, weak enforcement) + other necessary complementary measures. One-sided answers are capped at 2–3 marks!"
+      },
+      {
+        code: "T4",
+        title: "T4 — UNIT 5.6: WHY PEOPLE STILL LIVE IN HAZARD-PRONE AREAS",
+        subtitle: "Part B Unit 5.6: Economic, technological, social/cultural, political, and perceptual reasons people stay in high-risk zones like Japan or California.",
+        color: "#B45309",
+        headers: ["Reason Category", "Core Explanation", "Link to Data / Real Examples", "Common Mistake to Avoid"],
+        rows: [
+          ["Economic\nBenefits",
+           "• High level of economic development provides abundant jobs, high incomes, and high living standards.\n• People judge that economic benefits outweigh the risk.",
+           "• Place X (Japan): GDP/capita US$32,477.\n• Place B (US$38,780) & California (San Simeon US$34,805).\n• Also fertile volcanic soil & geothermal tourism in volcanic zones.",
+           "• Don't just write 'good economy' — state 'job opportunities & high standard of living outweigh the hazard risk'."],
+          ["Confidence in\nTechnology &\nMitigation",
+           "• Residents trust strict earthquake-proof buildings, early warning systems, regular drills, and strong rescue teams to keep them safe.",
+           "• Place X (Japan): strict steel/concrete codes, regular nationwide drills, and only 49 deaths despite an M7.0 quake.",
+           "• Link directly to Table 1b indicators (building codes, drills, insurance %, engineers)."],
+          ["Social &\nCultural Ties",
+           "• Deep attachment to family, friends, community, homeland, language, and traditions makes people unwilling to leave.",
+           "• Generations of families living in Japan or coastal Ecuador.",
+           "• Distinguish clearly from economic reasons — focus on family, community & cultural identity."],
+          ["Migration\nBarriers &\nRisk Perception",
+           "• Strict immigration policies in other developed countries; limited affordable choices.\n• Risk perception: believing 'hazards happen everywhere' or 'major quakes are rare'.",
+           "• Place Y: 29-year gap between major quakes (1987–2016) creates a false sense of security.",
+           "• Give at least 3 DISTINCT categories (don't repeat economic points twice!)."]
+        ],
+        tipTitle: "DBQ Part (d) Scoring Tip",
+        tipBody: "When the question says 'Refer to Table 1b... Explain why people still live in Place X', ALWAYS anchor at least 1–2 reasons in the table (high GDP per capita + confidence in strict building codes/drills), then add 1–2 own-knowledge reasons (social/cultural ties, migration barriers)."
+      }
+    ]
+  },
+
+  flashcards: [
+    // T1 (6 cards - concepts)
+    { uid: "f-1", booklet: "concepts", cp: "T1", num: 1, tag: "T1 · EARTH STRUCTURE (1/6)", frontTitle: "OCEANIC vs. CONTINENTAL CRUST", frontQ: "Compare oceanic and continental crust in thickness and density. Which one subducts?", sections: [
+      { label: "Process / Concept", type: "primary", text: "Oceanic crust is THINNER (5–10 km) but DENSER. Continental crust is THICKER (30–70 km) but LESS DENSE. When they collide, the denser oceanic crust always subducts (sinks) beneath the continental crust." },
+      { label: "Common Exam Trap", type: "trap", text: "Students often assume thicker = heavier/denser. Wrong! Thin oceanic crust is denser." },
+      { label: "DBQ Answer Cue", type: "cue", text: "Use the exact words 'denser oceanic plate subducts beneath less dense continental plate'." }
+    ]},
+    { uid: "f-2", booklet: "concepts", cp: "T1", num: 2, tag: "T1 · PLATE BOUNDARIES (2/6)", frontTitle: "THREE TYPES OF PLATE BOUNDARIES", frontQ: "Name the three plate boundaries, how plates move at each, and give one real example of each.", sections: [
+      { label: "Process / Concept", type: "primary", text: "• Convergent (collide): plates move towards each other (e.g. Japan: Eurasian + Philippine; Ecuador: Nazca + South American).\n• Divergent (move apart): plates pull away (e.g. Mid-Atlantic Ridge).\n• Transform (slide past): plates slide horizontally past each other (e.g. San Simeon / California: Pacific + North American)." },
+      { label: "Common Exam Trap", type: "trap", text: "Thinking earthquakes ONLY happen at convergent boundaries. Strong earthquakes occur at ALL three boundaries (especially convergent and transform)!" },
+      { label: "DBQ Answer Cue", type: "cue", text: "Check the map arrows/locations carefully before naming the boundary type." }
+    ]},
+    { uid: "f-3", booklet: "concepts", cp: "T1", num: 3, tag: "T1 · MAP SKILLS (3/6)", frontTitle: "GLOBAL DISTRIBUTION OF EARTHQUAKES", frontQ: "How do you describe the distribution pattern of earthquakes on a world or regional map (2–3 marks)?", sections: [
+      { label: "Process / Concept", type: "primary", text: "1. Unevenly distributed across the Earth.\n2. Concentrated in narrow, linear belts along plate boundaries.\n3. Especially dense around the Pacific Ocean — the Pacific Ring of Fire (e.g. Japan, western coasts of North and South America).\n4. Few or no major earthquakes in stable plate interiors." },
+      { label: "Common Exam Trap", type: "trap", text: "Only writing 'around the Pacific' without stating the spatial pattern ('uneven', 'linear belts along plate boundaries')." },
+      { label: "DBQ Answer Cue", type: "cue", text: "Pattern + Location = full marks: 'Unevenly distributed in linear belts along the western coast of North and South America (plate boundaries).'" }
+    ]},
+    { uid: "f-4", booklet: "concepts", cp: "T1", num: 4, tag: "T1 · FORMATION CHAIN (4/6)", frontTitle: "5-STEP EARTHQUAKE FORMATION CHAIN", frontQ: "Explain the formation of an earthquake at Place X (Japan) with reference to plate tectonics theory (4–5 marks).", sections: [
+      { label: "Process / Concept", type: "primary", text: "1. The Eurasian Plate and Philippine Plate collide at a convergent plate boundary.\n2. Compressional stress is applied to the rock layers.\n3. Energy builds up in the rocks over time.\n4. When the stress/energy exceeds the strength of the rock, the rock suddenly breaks and displaces.\n5. Stored energy is released as seismic waves, shaking the ground and causing an earthquake." },
+      { label: "Common Exam Trap", type: "trap", text: "Writing 'plates hit each other and shake the ground' — too vague! You must show stress → energy buildup → rock breaks → seismic waves." },
+      { label: "DBQ Answer Cue", type: "cue", text: "Memorise the 5 magic phrases: (1) plates collide/slide, (2) stress applied, (3) energy builds up, (4) exceeds rock strength → breaks & displaces, (5) seismic waves released." }
+    ]},
+    { uid: "f-5", booklet: "concepts", cp: "T1", num: 5, tag: "T1 · CASE PLATES (5/6)", frontTitle: "KEY PLATE PAIRS TO KNOW FOR F3", frontQ: "Name the two interacting plates for: (1) Japan (Place X), (2) Ecuador (Place Y), (3) San Simeon, USA.", sections: [
+      { label: "Process / Concept", type: "primary", text: "• Japan (Kumamoto / Place X): Eurasian Plate & Philippine Plate (convergent).\n• Ecuador (Place Y): Nazca Plate & South American Plate (convergent).\n• San Simeon, California (USA): Pacific Plate & North American Plate (transform)." },
+      { label: "Common Exam Trap", type: "trap", text: "Calling the Philippine Plate the 'Pacific Plate' for Kumamoto (SW Japan) — check Figure 1a carefully!" },
+      { label: "DBQ Answer Cue", type: "cue", text: "Always spell plate names accurately with capital letters (e.g. Eurasian Plate)." }
+    ]},
+    { uid: "f-6", booklet: "concepts", cp: "T1", num: 6, tag: "T1 · KEY TERMS (6/6)", frontTitle: "FOCUS vs. EPICENTRE vs. MAGNITUDE", frontQ: "Distinguish between focus, epicentre, and magnitude (Richter scale).", sections: [
+      { label: "Process / Concept", type: "primary", text: "• Focus: the exact point UNDERGROUND where rocks break and energy is first released.\n• Epicentre: the point on the EARTH'S SURFACE directly above the focus (usually experiences the strongest shaking).\n• Magnitude: measures the total amount of energy released by an earthquake (measured on the Richter scale)." },
+      { label: "Common Exam Trap", type: "trap", text: "Confusing focus (underground) with epicentre (on the surface), or thinking depth of focus doesn't matter (shallower focus = stronger surface shaking!)." },
+      { label: "DBQ Answer Cue", type: "cue", text: "In San Simeon, the epicentre was 9.7 km NE of town and >320 km from LA/SF — reducing major city damage." }
+    ]},
+
+    // T2 (6 cards - concepts)
+    { uid: "f-7", booklet: "concepts", cp: "T2", num: 7, tag: "T2 · PHYSICAL FACTORS (1/6)", frontTitle: "PHYSICAL FACTORS AFFECTING DAMAGE", frontQ: "What 4 physical factors affect how much damage and casualties an earthquake causes?", sections: [
+      { label: "Process / Concept", type: "primary", text: "1. Magnitude: higher magnitude = more energy released (e.g. Ecuador M7.8 vs. Japan M7.0).\n2. Depth of focus: shallower focus = seismic waves travel shorter distance → stronger shaking.\n3. Distance from epicentre: closer to epicentre = stronger shaking.\n4. Time of occurrence: night-time (people asleep indoors) or rush hour can increase casualties." },
+      { label: "Common Exam Trap", type: "trap", text: "Forgetting physical factors completely when comparing an MDC and LDC! Check magnitude first in the table." },
+      { label: "DBQ Answer Cue", type: "cue", text: "In Table 1b (Japan vs. Ecuador), magnitude (7.8 vs. 7.0) is the key physical factor explaining higher casualties in Place Y." }
+    ]},
+    { uid: "f-8", booklet: "concepts", cp: "T2", num: 8, tag: "T2 · HUMAN FACTORS (2/6)", frontTitle: "LEVEL OF ECONOMIC DEVELOPMENT (GDP)", frontQ: "How does GDP per capita explain differences in earthquake casualties between MDCs and LDCs?", sections: [
+      { label: "Process / Concept", type: "primary", text: "Higher GDP per capita (MDC) means the government has more capital and advanced technology to: (1) enforce strict earthquake-proof building codes, (2) build monitoring & early warning systems, (3) fund regular drills/education, and (4) maintain well-equipped rescue teams." },
+      { label: "Common Exam Trap", type: "trap", text: "Writing 'Place Y is poor so more people died' without explaining HOW lack of money increases casualties!" },
+      { label: "DBQ Answer Cue", type: "cue", text: "Always connect GDP → capital/technology → specific preventive & remedial measures." }
+    ]},
+    { uid: "f-9", booklet: "concepts", cp: "T2", num: 9, tag: "T2 · HUMAN FACTORS (3/6)", frontTitle: "BUILDING MATERIALS & CODE ENFORCEMENT", frontQ: "Why did ~7,000 buildings collapse in Ecuador vs. ~90 in Japan?", sections: [
+      { label: "Process / Concept", type: "primary", text: "• Place Y (Ecuador / LDC): many buildings use weak, unreinforced brick/stone/concrete with weak enforcement of building codes → easily collapse during strong shaking, crushing residents.\n• Place X (Japan / MDC): steel frames & reinforced concrete under strict earthquake-proof codes resist shaking." },
+      { label: "Common Exam Trap", type: "trap", text: "Forgetting to quantify the gap: ~7,000 is nearly 78 times more collapsed buildings than ~90!" },
+      { label: "DBQ Answer Cue", type: "cue", text: "'Earthquakes don't kill people; collapsing buildings do.' Always link building materials → collapse → casualties." }
+    ]},
+    { uid: "f-10", booklet: "concepts", cp: "T2", num: 10, tag: "T2 · HUMAN FACTORS (4/6)", frontTitle: "AWARENESS, DRILLS & PAST EXPERIENCE", frontQ: "How do earthquake drills, literacy rate, and the year of the last major quake affect casualties?", sections: [
+      { label: "Process / Concept", type: "primary", text: "• Regular drills & high literacy rate → people know 'Drop, Cover, Hold On' and evacuation routes, staying calm.\n• Recent major quake (e.g. Japan 2005 — 11 years earlier) keeps public awareness high; a long gap (Ecuador 1987 — 29 years earlier) leads to complacency and poor preparedness." },
+      { label: "Common Exam Trap", type: "trap", text: "Ignoring the 'Year of last similar hazard' row in Table 1b — it is a direct clue for public awareness & preparedness!" },
+      { label: "DBQ Answer Cue", type: "cue", text: "Calculate the exact time gap (2016 − 1987 = 29 years vs. 2016 − 2005 = 11 years) as strong evidence." }
+    ]},
+    { uid: "f-11", booklet: "concepts", cp: "T2", num: 11, tag: "T2 · HUMAN FACTORS (5/6)", frontTitle: "POPULATION DENSITY & INSURANCE", frontQ: "How do population density and insurance coverage affect earthquake losses?", sections: [
+      { label: "Process / Concept", type: "primary", text: "• High population density (e.g. Place A: 8,530 vs. Place B: 1,340 people/km²) → far more people and buildings are concentrated in the affected area, increasing potential casualties.\n• High insurance coverage (74% vs. 5%) → victims receive financial compensation to rebuild faster, reducing long-term economic loss." },
+      { label: "Common Exam Trap", type: "trap", text: "Saying insurance prevents deaths! Insurance does NOT reduce deaths — it reduces financial/economic loss and speeds post-disaster recovery." },
+      { label: "DBQ Answer Cue", type: "cue", text: "Use ratios: Place A's pop. density is ~6× Place B's; Place B's insurance rate is ~15× Place A's." }
+    ]},
+    { uid: "f-12", booklet: "concepts", cp: "T2", num: 12, tag: "T2 · IMPACTS (6/6)", frontTitle: "DIRECT vs. INDIRECT IMPACTS", frontQ: "Give examples of direct (primary) and indirect (secondary) impacts of an earthquake.", sections: [
+      { label: "Process / Concept", type: "primary", text: "• Direct impacts (caused immediately by shaking): deaths/injuries from collapsing buildings, cracked airport runways/roads, damaged dams & bridges.\n• Indirect impacts (follow-on effects): blackouts (10,000+ homes in San Simeon), fires from ruptured gas pipes, tsunamis, landslides, homelessness (28,000+ in shelters in Ecuador), economic disruption." },
+      { label: "Common Exam Trap", type: "trap", text: "Listing only deaths and ignoring infrastructure damage (runways, roads, power blackouts) shown in the DBQ table." },
+      { label: "DBQ Answer Cue", type: "cue", text: "In San Simeon, damage was relatively low (2 deaths, 46 buildings) because of small pop. (445), daytime, distance from LA/SF, and high GDP/education." }
+    ]},
+
+    // T3 (6 cards - eval)
+    { uid: "f-13", booklet: "eval", cp: "T3", num: 13, tag: "T3 · PREVENTIVE (1/6)", frontTitle: "PREVENTIVE MEASURES (BEFORE THE QUAKE)", frontQ: "What are the 4 main preventive measures governments take BEFORE an earthquake strikes?", sections: [
+      { label: "Process / Concept", type: "primary", text: "1. Land-use planning: avoid building on active fault lines or soft, waterlogged soil (liquefaction); place hospitals/schools on solid ground.\n2. Strict building codes & inspection: enforce seismic standards and inspect/strengthen old buildings.\n3. Monitoring: seismographs & GPS stations track tremors and ground movement to map high-risk zones.\n4. Preparedness: regular drills, public education, and family emergency kits." },
+      { label: "Common Exam Trap", type: "trap", text: "Saying preventive measures 'stop earthquakes from happening'. Earthquakes are natural tectonic processes and CANNOT be stopped — only their DAMAGE can be reduced!" },
+      { label: "DBQ Answer Cue", type: "cue", text: "Use the phrase 'reduce casualties and economic losses', never 'prevent earthquakes'." }
+    ]},
+    { uid: "f-14", booklet: "eval", cp: "T3", num: 14, tag: "T3 · PROTECTIVE (2/6)", frontTitle: "THREE TYPES OF EARTHQUAKE-PROOF DESIGN", frontQ: "Explain the three protective building technologies: seismic resistance, seismic damping, and seismic isolation.", sections: [
+      { label: "Process / Concept", type: "primary", text: "• Seismic resistance: strong, flexible steel frames, reinforced concrete & cross-bracing let the frame bend instead of breaking.\n• Seismic damping: dampers built into the structure soak up/absorb vibration energy so the building sways less.\n• Seismic isolation: rubber base isolators under the building let the ground slide underneath while the building stays steady.\n• (Old buildings can also be retrofitted.)" },
+      { label: "Common Exam Trap", type: "trap", text: "Thinking earthquake-proof buildings are completely rigid/stiff. Rigid brick/concrete snaps — good designs flex, absorb energy, or isolate motion!" },
+      { label: "DBQ Answer Cue", type: "cue", text: "Naming 'steel frames / cross-bracing' or 'base isolators' immediately boosts your F3 DBQ and essay quality." }
+    ]},
+    { uid: "f-15", booklet: "eval", cp: "T3", num: 15, tag: "T3 · PROTECTIVE (3/6)", frontTitle: "EVALUATING EARTHQUAKE-PROOF BUILDINGS IN LDCs", frontQ: "Discuss whether building earthquake-proof houses effectively reduces casualties in Place Y (Ecuador).", sections: [
+      { label: "Process / Concept", type: "primary", text: "• Effective: directly addresses the #1 killer in Place Y (~7,000 buildings collapsed); strong structures prevent collapse.\n• Limitations: (1) Very costly — Place Y is an LDC (GDP/capita US$6,248) lacking capital & engineers; (2) Weak enforcement of building codes; (3) Cannot work alone — still needs early warning systems, drills, evacuation routes, rescue teams & foreign aid." },
+      { label: "Common Exam Trap", type: "trap", text: "Writing ONLY 'Yes, it is effective' — a one-sided answer in a 'Discuss whether...' question loses evaluation marks!" },
+      { label: "DBQ Answer Cue", type: "cue", text: "Always structure: Paragraph 1 = Effective (with data) → Paragraph 2 = Limitations (LDC cost + enforcement + other measures needed)." }
+    ]},
+    { uid: "f-16", booklet: "eval", cp: "T3", num: 16, tag: "T3 · PROTECTIVE (4/6)", frontTitle: "EVALUATING EVACUATION ROUTES", frontQ: "Discuss whether designating evacuation routes can reduce casualties at Place Y.", sections: [
+      { label: "Process / Concept", type: "primary", text: "• Effective: clear road signs & open parks help people evacuate systematically and quickly away from collapsing buildings.\n• Limitations: (1) Earthquakes strike very suddenly with little/no warning, leaving no time to use routes; (2) Collapsed buildings & cracked roads can block routes; (3) Must be paired with public drills/awareness, early warning systems, earthquake-proof buildings, and rescue teams." },
+      { label: "Common Exam Trap", type: "trap", text: "Assuming everyone knows where evacuation routes are — without regular drills & education, routes are ineffective." },
+      { label: "DBQ Answer Cue", type: "cue", text: "Highlight 'suddenness of earthquakes' + 'need for complementary measures (drills, warning, strong buildings)'." }
+    ]},
+    { uid: "f-17", booklet: "eval", cp: "T3", num: 17, tag: "T3 · REMEDIAL (5/6)", frontTitle: "REMEDIAL MEASURES (AFTER THE QUAKE)", frontQ: "What remedial measures help minimise deaths and speed recovery AFTER an earthquake?", sections: [
+      { label: "Process / Concept", type: "primary", text: "1. Well-trained, well-equipped rescue teams (search dogs, thermal cameras, heavy lifting gear) to rescue trapped survivors quickly.\n2. Emergency aid: temporary shelters, clean water, food, and medical care to prevent disease.\n3. Foreign aid: crucial for LDCs lacking local funds/equipment.\n4. Insurance & rebuilding funds to help families recover." },
+      { label: "Common Exam Trap", type: "trap", text: "Mixing up preventive (before) and remedial (after) measures in structured questions or essays." },
+      { label: "DBQ Answer Cue", type: "cue", text: "Remember the time sequence: Preventive (before) → Protective (during) → Remedial (after)." }
+    ]},
+    { uid: "f-18", booklet: "eval", cp: "T3", num: 18, tag: "T3 · MONITORING (6/6)", frontTitle: "LIMITATIONS OF EARTHQUAKE PREDICTION", frontQ: "Why can't monitoring and warning systems completely prevent earthquake casualties?", sections: [
+      { label: "Process / Concept", type: "primary", text: "1. Scientists still CANNOT accurately predict the exact time, location, and magnitude of an earthquake in advance.\n2. Early warning systems only detect fast P-waves seconds before destructive S-waves arrive — giving only seconds to tens of seconds to take cover.\n3. High cost & lack of scientists/engineers in LDCs limit coverage." },
+      { label: "Common Exam Trap", type: "trap", text: "Saying 'seismographs predict earthquakes days in advance' — WRONG! They monitor tremors and give only seconds of early warning." },
+      { label: "DBQ Answer Cue", type: "cue", text: "Use this exact limitation when evaluating whether any single measure is enough." }
+    ]},
+
+    // T4 (6 cards - eval / Unit 5.6)
+    { uid: "f-19", booklet: "eval", cp: "T4", num: 19, tag: "T4 · UNIT 5.6 (1/6)", frontTitle: "ECONOMIC PULL FACTORS", frontQ: "Why do economic factors keep people living in earthquake-prone MDCs like Japan or California?", sections: [
+      { label: "Process / Concept", type: "primary", text: "Highly developed economies (e.g. Japan GDP/capita US$32,477; California US$34,805; Place B US$38,780) offer abundant job opportunities, high wages, good infrastructure, and a high standard of living. Residents believe the economic benefits far outweigh the risk of earthquakes." },
+      { label: "Common Exam Trap", type: "trap", text: "Forgetting to quote the GDP per capita from the DBQ table as evidence!" },
+      { label: "DBQ Answer Cue", type: "cue", text: "Formula: High GDP/capita (quote figure) → jobs & high living standard → benefits outweigh hazard risk." }
+    ]},
+    { uid: "f-20", booklet: "eval", cp: "T4", num: 20, tag: "T4 · UNIT 5.6 (2/6)", frontTitle: "CONFIDENCE IN PREVENTIVE MEASURES & TECH", frontQ: "How does technology encourage people to stay in Place X (Japan) or Place B?", sections: [
+      { label: "Process / Concept", type: "primary", text: "People have strong confidence in modern preventive and protective measures — strict earthquake-proof building codes (steel & reinforced concrete), early warning systems, regular nationwide drills, and high insurance coverage — believing these keep casualties very low (e.g. only 49 deaths in Japan's M7.0 quake)." },
+      { label: "Common Exam Trap", type: "trap", text: "Saying 'people think earthquakes won't happen in Japan'. They KNOW quakes happen — they trust their buildings and warning systems to protect them!" },
+      { label: "DBQ Answer Cue", type: "cue", text: "Anchor this directly to building codes, drills, or low casualty figures in Table 1b." }
+    ]},
+    { uid: "f-21", booklet: "eval", cp: "T4", num: 21, tag: "T4 · UNIT 5.6 (3/6)", frontTitle: "SOCIAL & CULTURAL TIES", frontQ: "Explain how social and cultural ties explain why people stay in hazard-prone areas.", sections: [
+      { label: "Process / Concept", type: "primary", text: "People have strong emotional bonds to their family, friends, local community, homeland, language, and cultural traditions. Relocating to an unfamiliar country would mean losing their support network and identity, so they are unwilling to move away." },
+      { label: "Common Exam Trap", type: "trap", text: "Writing a 3-word phrase 'love their home' — elaborate clearly on family, community, and cultural ties." },
+      { label: "DBQ Answer Cue", type: "cue", text: "Works for BOTH MDCs (Japan) and LDCs (Ecuador)!" }
+    ]},
+    { uid: "f-22", booklet: "eval", cp: "T4", num: 22, tag: "T4 · UNIT 5.6 (4/6)", frontTitle: "LIMITED CHOICES & MIGRATION POLICIES", frontQ: "Why can't residents of hazard-prone areas simply move to a safer country?", sections: [
+      { label: "Process / Concept", type: "primary", text: "1. Many safer countries have strict immigration policies (visas, skills, language, wealth requirements).\n2. People from MDCs (like Place X/B) are unwilling to move to countries with a lower level of economic development.\n3. People from LDCs often lack the money/education needed to migrate." },
+      { label: "Common Exam Trap", type: "trap", text: "Assuming anyone can freely relocate abroad." },
+      { label: "DBQ Answer Cue", type: "cue", text: "Use the key phrase 'strict immigration policies and limited choices of comparable destinations'." }
+    ]},
+    { uid: "f-23", booklet: "eval", cp: "T4", num: 23, tag: "T4 · UNIT 5.6 (5/6)", frontTitle: "RISK PERCEPTION & COMPLACENCY", frontQ: "How do people's views of risk allow them to stay in earthquake-prone zones?", sections: [
+      { label: "Process / Concept", type: "primary", text: "• Fatalistic / comparative view: 'Natural hazards occur everywhere (typhoons, floods, storms), so there is no use leaving.'\n• Optimistic / low-probability view: Major destructive earthquakes happen infrequently (e.g. every 10–30+ years), so people underestimate their personal risk." },
+      { label: "Common Exam Trap", type: "trap", text: "Confusing 'risk perception' with 'lack of education' — even highly educated people in MDCs hold these views." },
+      { label: "DBQ Answer Cue", type: "cue", text: "Give a concrete example (e.g. 'thinking hazards occur everywhere so moving is pointless')." }
+    ]},
+    { uid: "f-24", booklet: "eval", cp: "T4", num: 24, tag: "T4 · UNIT 5.6 (6/6)", frontTitle: "HAZARD vs. DISASTER & VULNERABILITY", frontQ: "Distinguish between a natural hazard and a natural disaster, and define vulnerability.", sections: [
+      { label: "Process / Concept", type: "primary", text: "• Natural hazard: a naturally occurring event (e.g. earthquake) that threatens human life and property.\n• Natural disaster: occurs when a hazard strikes a vulnerable human population and causes severe casualties, property damage, and disruption.\n• Vulnerability: the degree to which a community is likely to suffer losses (higher in LDCs with weak buildings & low preparedness)." },
+      { label: "Common Exam Trap", type: "trap", text: "Calling an earthquake in an uninhabited desert a 'disaster' — if no people/property are affected, it is only a natural event/hazard!" },
+      { label: "DBQ Answer Cue", type: "cue", text: "Same hazard + higher vulnerability (LDC) = much bigger disaster." }
+    ]}
+  ],
+
+  compares: [
+    { uid: "cm-1", booklet: "concepts", cp: "T1", prompt: "1. [T1] Oceanic Crust vs. Continental Crust", answer: "Oceanic = thin (5–10 km), DENSER → always subducts at convergent boundaries. Continental = thick (30–70 km), LESS dense → does not subduct." },
+    { uid: "cm-2", booklet: "concepts", cp: "T1", prompt: "2. [T1] Convergent Boundary vs. Transform Boundary", answer: "Convergent = plates move TOWARDS each other & collide (e.g. Japan: Eurasian + Philippine; Ecuador: Nazca + South American). Transform = plates SLIDE PAST each other horizontally (e.g. San Simeon, California: Pacific + North American)." },
+    { uid: "cm-3", booklet: "concepts", cp: "T1", prompt: "3. [T1] Focus vs. Epicentre", answer: "Focus = exact point UNDERGROUND where rock breaks and seismic waves start. Epicentre = point on the EARTH'S SURFACE directly above the focus (strongest surface shaking)." },
+    { uid: "cm-4", booklet: "concepts", cp: "T2", prompt: "4. [T2] Shallow-Focus vs. Deep-Focus Earthquake", answer: "Shallow-focus (e.g. 10 km) = seismic waves travel a shorter distance to the surface, losing less energy → MORE destructive shaking. Deep-focus = more energy absorbed before reaching surface → less surface damage." },
+    { uid: "cm-5", booklet: "concepts", cp: "T2", prompt: "5. [T2] Place X (Japan 2016) vs. Place Y (Ecuador 2016)", answer: "Japan (MDC): M7.0, GDP US$32,477, strict steel/concrete codes, regular drills, ~90 collapsed buildings, 49 deaths. Ecuador (LDC): M7.8, GDP US$6,248 (~1/5), unreinforced brick/weak enforcement, rare drills (29-yr gap), ~7,000 collapsed (~78×), 661 deaths." },
+    { uid: "cm-6", booklet: "concepts", cp: "T2", prompt: "6. [T2] Direct Impacts vs. Indirect Impacts", answer: "Direct = immediate shaking damage (collapsed buildings, deaths/injuries, cracked runways/roads). Indirect = follow-on effects (power blackouts, fires, tsunamis, landslides, homelessness, economic loss)." },
+    { uid: "cm-7", booklet: "eval", cp: "T3", prompt: "7. [T3] Preventive vs. Protective vs. Remedial Measures", answer: "Preventive = BEFORE quake (land-use planning, building codes, monitoring, drills). Protective = DURING quake (earthquake-proof design, evacuation routes). Remedial = AFTER quake (rescue teams, shelters, emergency/foreign aid, insurance)." },
+    { uid: "cm-8", booklet: "eval", cp: "T3", prompt: "8. [T3] Seismic Resistance vs. Seismic Damping vs. Seismic Isolation", answer: "Resistance = strong flexible frame (steel, cross-bracing) bends without breaking. Damping = dampers absorb vibration energy so building sways less. Isolation = rubber base isolators let ground slide beneath a steady building." },
+    { uid: "cm-9", booklet: "eval", cp: "T3", prompt: "9. [T3] Earthquake-Proof Buildings vs. Evacuation Routes", answer: "Earthquake-proof buildings prevent collapse directly (tackles #1 killer) but are very costly for LDCs. Evacuation routes are cheaper & guide orderly escape, but sudden quakes & fallen debris can prevent people from using them in time." },
+    { uid: "cm-10", booklet: "eval", cp: "T3", prompt: "10. [T3] Mitigation Capacity in MDCs vs. LDCs", answer: "MDCs have capital, engineers & strict law enforcement to fund codes, warning systems, drills & rescue teams. LDCs lack capital/tech, face weak enforcement, and often depend on foreign aid after disasters." },
+    { uid: "cm-11", booklet: "eval", cp: "T4", prompt: "11. [T4] Why People Stay in MDCs vs. LDCs", answer: "MDCs (e.g. Japan, USA): high GDP/jobs, high living standard, strong confidence in technology/codes & insurance, plus social ties. LDCs (e.g. Ecuador): strong social/cultural ties, lack of money/skills to migrate, strict foreign immigration policies, and risk perception." },
+    { uid: "cm-12", booklet: "eval", cp: "T4", prompt: "12. [T4] Natural Hazard vs. Natural Disaster", answer: "Natural hazard = natural event threatening life/property (e.g. earthquake). Natural disaster = when that hazard hits a vulnerable population and causes severe loss of life, property damage, and disruption." }
+  ],
+
+  drills: [
+    { uid: "d-1", booklet: "concepts", cp: "T1", clue: "1. [T1 · Japan — Test 5.5] Figure 1a shows Place X in southwestern Japan (Kumamoto) along a plate boundary.", prompt: "Name the two plates, boundary type, and write the 4-step formation chain.", answer: "Plates: Eurasian Plate & Philippine Plate (convergent boundary).\nProcess: Plates collide → stress applied to rock layers → energy builds up → exceeds rock strength → rock suddenly breaks & displaces → seismic waves released → earthquake." },
+    { uid: "d-2", booklet: "concepts", cp: "T1", clue: "2. [T1 · San Simeon, USA — Exam] Figure 2b shows earthquake belts along the western coast of North and South America, with San Simeon in California.", prompt: "Describe the distribution pattern (2m) & name the plates causing earthquakes in San Simeon (2m).", answer: "Distribution: Unevenly distributed; concentrated in narrow linear belts mainly along the western coast of North and South America (along plate boundaries / Pacific Ring of Fire).\nPlates: Pacific Plate & North American Plate sliding past each other at a transform boundary." },
+    { uid: "d-3", booklet: "concepts", cp: "T2", clue: "3. [T2 · Japan vs. Ecuador — Quiz] Place X (M7.0, GDP US$32,477, ~90 collapsed, 49 deaths) vs. Place Y (M7.8, GDP US$6,248, ~7,000 collapsed, 661 deaths; last quake 1987 vs. 2005).", prompt: "Give 1 physical reason and 2 human reasons with quantitative evidence for higher casualties in Place Y.", answer: "Physical: Stronger earthquake (M7.8 vs. M7.0).\nHuman 1: Weaker building codes/materials → ~7,000 buildings collapsed (~78× Place X's ~90).\nHuman 2: Lower economic development (GDP US$6,248, ~1/5 of Place X) → less capital for warning systems, codes & rescue; PLUS lower awareness (rare drills & 29-year gap since 1987 vs. 11-year gap since 2005)." },
+    { uid: "d-4", booklet: "concepts", cp: "T2", clue: "4. [T2 · Place A vs. Place B — Test 5.6] Place A: pop. density 8,530/km², GDP US$3,260, 0.2 engineers/1000, stone/brick/wood, no drills, 23% literacy, 5% insured. Place B: 1,340/km², US$38,780, 4 engineers/1000, steel/concrete, drills 2×/yr, 100% literacy, 74% insured.", prompt: "Which place suffers greater loss? Cite 3 pieces of evidence using ratios/comparisons.", answer: "Place A suffers greater loss.\n1. Pop. density is ~6× higher → more people exposed.\n2. GDP/capita is <1/10 of Place B & 20× fewer engineers → lacks capital/tech for warning systems & earthquake-proof structures.\n3. Weak building materials (stone/brick/wood) collapse easily; no drills & literacy ~1/4 → low awareness; insurance ~15× lower → slower recovery." },
+    { uid: "d-5", booklet: "concepts", cp: "T2", clue: "5. [T2 · San Simeon — Exam] M6.5 at 11:15 a.m., epicentre 9.7 km NE of San Simeon (pop. 445, GDP US$34,805, 100% high-school education), >320 km from LA & SF. Only 2 deaths, 46 buildings damaged.", prompt: "Describe the level of destruction and explain why it was low using BOTH physical & human evidence.", answer: "Level: Relatively low casualties (2 deaths, 40 injured) and limited building damage (46 buildings), though infrastructure was disrupted (runway cracks, 10,000+ blackouts).\nPhysical: Moderate magnitude (6.5), daytime (people awake/alert), epicentre far from major cities (>320 km from LA/SF).\nHuman: Very small population (445), high GDP/capita (US$34,805 → strict codes/rescue), 100% high-school education (high awareness)." },
+    { uid: "d-6", booklet: "eval", cp: "T3", clue: "6. [T3 · Ecuador Mitigation] A student argues: 'Building earthquake-proof houses is the ONLY measure Place Y needs to stop future earthquake deaths.'", prompt: "Write 2 arguments explaining why this measure alone is NOT enough in Place Y.", answer: "1. High cost & lack of capital: Place Y is an LDC (GDP/capita US$6,248) and cannot afford to rebuild or retrofit all buildings; weak enforcement of building codes may also undermine safety.\n2. Needs complementary measures: Must be combined with monitoring & early warning systems, regular earthquake drills/education, clear evacuation routes, well-equipped rescue teams, and foreign aid." },
+    { uid: "d-7", booklet: "eval", cp: "T3", clue: "7. [T3 · Protective Tech] An engineer proposes three upgrades for a hospital in an earthquake zone: steel cross-bracing, internal dampers, and rubber base isolators.", prompt: "Name each protective principle and explain briefly how it protects the hospital.", answer: "1. Steel cross-bracing = Seismic resistance (frame bends rather than snapping/collapsing).\n2. Internal dampers = Seismic damping (absorbs vibration energy to reduce swaying).\n3. Rubber base isolators = Seismic isolation (lets ground slide underneath while the building stays steady)." },
+    { uid: "d-8", booklet: "eval", cp: "T4", clue: "8. [T4 · Unit 5.6] Place X (Japan) lies right on a convergent plate boundary and had major earthquakes in 2005 and 2016, yet millions still live there.", prompt: "Give 3 well-elaborated reasons why people choose to stay (link at least 1 to Table 1b).", answer: "1. High economic development (GDP/capita US$32,477) provides jobs & a high standard of living that outweigh the risk.\n2. Confidence in modern technology & mitigation (strict earthquake-proof codes, regular drills, low death toll of 49 despite M7.0).\n3. Strong social & cultural ties to family/community/homeland (or strict immigration policies abroad / risk perception)." }
+  ],
+
+  traps: [
+    { uid: "t-1", booklet: "concepts", cp: "T1", tag: "1. [T1]", statement: "'Continental crust is thicker than oceanic crust, so it is heavier and subducts beneath oceanic crust.'", fix: "WRONG! Thin basaltic OCEANIC crust is DENSER and always subducts beneath thicker, less dense continental crust." },
+    { uid: "t-2", booklet: "concepts", cp: "T1", tag: "2. [T1]", statement: "'The epicentre is the point deep underground where rocks break and release seismic waves.'", fix: "WRONG! The point underground is the FOCUS. The EPICENTRE is the point on the Earth's surface directly above the focus." },
+    { uid: "t-3", booklet: "concepts", cp: "T1", tag: "3. [T1]", statement: "'Earthquakes occur at Place X because two plates bump into each other and shake the ground.'", fix: "TOO VAGUE! Name the two plates (Eurasian & Philippine), boundary type (convergent), and the full chain: stress → energy builds up → exceeds rock strength → rock breaks & displaces → seismic waves released." },
+    { uid: "t-4", booklet: "concepts", cp: "T2", tag: "4. [T2]", statement: "'Place Y had more deaths because its GDP per capita is US$6,248 while Place X is US$32,477.'", fix: "INCOMPLETE! Never just copy figures — explain the link: lower GDP (~1/5 of Place X) means less capital for strict building codes, warning systems, and well-equipped rescue teams." },
+    { uid: "t-5", booklet: "concepts", cp: "T2", tag: "5. [T2]", statement: "'Place Y had higher casualties ONLY because it is a less developed country.'", fix: "MISSING PHYSICAL FACTOR! Always check the table for physical differences too — Place Y also suffered a stronger earthquake (M7.8 vs. M7.0)." },
+    { uid: "t-6", booklet: "concepts", cp: "T2", tag: "6. [T2]", statement: "'Higher insurance coverage in Place B directly prevents people from dying during an earthquake.'", fix: "WRONG! Insurance does NOT stop deaths during shaking; it compensates financial losses and speeds up post-disaster rebuilding." },
+    { uid: "t-7", booklet: "eval", cp: "T3", tag: "7. [T3]", statement: "'Governments can prevent earthquakes by building earthquake-proof houses and monitoring with seismographs.'", fix: "WRONG! Earthquakes are natural tectonic processes and CANNOT be prevented. Measures only reduce CASUALTIES and DAMAGE." },
+    { uid: "t-8", booklet: "eval", cp: "T3", tag: "8. [T3]", statement: "'Seismographs can predict the exact day and time of an earthquake so everyone can evacuate beforehand.'", fix: "WRONG! Exact prediction is not yet possible. Early warning systems only give seconds of warning after P-waves are detected." },
+    { uid: "t-9", booklet: "eval", cp: "T3", tag: "9. [T3]", statement: "'Yes, building earthquake-proof houses is very effective because buildings won't collapse.' (End of 4-mark 'Discuss whether...' answer)", fix: "ONE-SIDED! 'Discuss whether...' requires BOTH effectiveness AND limitations (high cost in LDCs, weak enforcement, need for drills/warning/rescue)." },
+    { uid: "t-10", booklet: "eval", cp: "T4", tag: "10. [T4]", statement: "'People still live in Japan because they don't know earthquakes happen there.'", fix: "WRONG! Japanese residents are highly aware (regular drills). They stay due to high economic development/jobs, confidence in strict building codes & warning systems, social/cultural ties, and migration barriers." }
+  ],
+
+  upgrades: [
+    { uid: "u-1", booklet: "concepts", cp: "T1", tag: "1. [T1 — Earthquake Formation]", weak: "Weak (1/4): \"The plates at Place X collide and cause an earthquake.\"", cue: "Upgrade to a full 4-mark plate tectonics chain (name plates → boundary → stress → energy → break → seismic waves):", model: "At Place X, the Eurasian Plate and Philippine Plate collide at a convergent plate boundary. Compressional stress is applied to the rock layers, causing energy to build up over time. When the stress exceeds the strength of the rock, the rock suddenly breaks and displaces. The stored energy is released as seismic waves, shaking the ground and causing an earthquake." },
+    { uid: "u-2", booklet: "concepts", cp: "T1", tag: "2. [T1 — Map Distribution]", weak: "Weak (0–1/2): \"Earthquakes are on the left side of the map.\"", cue: "Upgrade using geographical pattern terms + compass directions + plate boundaries:", model: "Earthquakes are unevenly distributed across North and South America. They are concentrated in narrow, linear belts mainly along the western coast (along plate boundaries / the Pacific Ring of Fire), while the central and eastern interiors experience very few." },
+    { uid: "u-3", booklet: "concepts", cp: "T2", tag: "3. [T2 — MDC vs. LDC Evidence]", weak: "Weak (2/5): \"Place Y has lower GDP (6,248) and higher magnitude (7.8) and 7,000 buildings collapsed, so more people died.\"", cue: "Upgrade with ratios, clear causal explanations, and both physical + human factors:", model: "Physically, Place Y experienced a stronger earthquake (M7.8 vs. M7.0 in Place X), releasing far more energy. Humanly, nearly 7,000 buildings collapsed (~78 times Place X's ~90) due to unreinforced brick/concrete and weak code enforcement, trapping residents. Moreover, Place Y's GDP per capita (US$6,248) is only ~1/5 of Place X's, limiting capital for warning systems and rescue teams. Finally, rare drills and a 29-year gap since the last major quake (1987 vs. 2005) meant lower public preparedness." },
+    { uid: "u-4", booklet: "eval", cp: "T3", tag: "4. [T3 — 'Discuss whether...' Buildings]", weak: "Weak (1–2/4): \"Yes, earthquake-proof buildings are effective because they are strong and will not fall down during an earthquake.\"", cue: "Upgrade to a balanced 4-mark evaluation (Effective + LDC Limitations + Complementary Measures):", model: "Constructing earthquake-proof buildings is effective because it directly tackles the main cause of deaths in Place Y, where nearly 7,000 buildings collapsed; flexible steel frames, cross-bracing, or base isolators help structures withstand shaking. However, it has major limitations in Place Y: as an LDC (GDP/capita US$6,248), the government lacks capital and engineers to build or retrofit structures nationwide, and weak law enforcement may undermine building codes. Therefore, it must be complemented by early warning systems, regular drills, clear evacuation routes, well-equipped rescue teams, and foreign aid." },
+    { uid: "u-5", booklet: "eval", cp: "T3", tag: "5. [T3 — 'Discuss whether...' Evacuation Routes]", weak: "Weak (1/5): \"Evacuation routes help people run to safe places so fewer people die.\"", cue: "Upgrade with suddenness limitation + LDC financial constraint + other necessary measures:", model: "Designating evacuation routes is helpful as clear signage guides residents systematically to open parks away from falling debris. However, earthquakes strike very suddenly with little warning, leaving people little time to use routes, and collapsed buildings may block roads. Furthermore, routes only work if paired with regular drills/education to raise awareness, early warning systems, earthquake-proof buildings, and efficient rescue teams — all of which require capital that an LDC like Place Y may lack without foreign aid." },
+    { uid: "u-6", booklet: "eval", cp: "T4", tag: "6. [T4 — Unit 5.6 Why People Stay]", weak: "Weak (1/3): \"People live in Place X because it is rich and they like it there.\"", cue: "Upgrade with 3 distinct, well-elaborated reasons linked to Table 1b:", model: "First, Place X (Japan) has a high level of economic development (GDP per capita US$32,477), offering abundant job opportunities and a high standard of living that outweigh the hazard risk. Second, residents have strong confidence in modern preventive and protective measures — strict earthquake-proof building codes and regular nationwide drills kept deaths relatively low (49) despite an M7.0 quake. Third, people have deep social and cultural ties to their family, community, and homeland, while strict immigration policies limit relocation choices." }
+  ],
+
+  workouts: [
+    {
+      uid: "w-1", booklet: "concepts", cp: "T1", tag: "WORKOUT 1 [T1 · 7 mins · 6 marks]", mins: 7,
+      question: "(a)(i) Name the two plates that caused the earthquake at Place X (Japan). (2 marks)\n(a)(ii) With reference to plate tectonics theory, explain the formation of the earthquake at Place X. (4 marks)",
+      steps: [
+        "Step 1 — Name the Two Specific Plates & Boundary Type",
+        "Step 2 — Stress & Energy Buildup in Rock Layers",
+        "Step 3 — Exceeding Rock Strength, Breakage & Displacement",
+        "Step 4 — Release of Seismic Waves → Ground Shaking"
+      ],
+      checklist: [
+        "Named BOTH Eurasian Plate and Philippine Plate accurately",
+        "Stated convergent plate boundary (plates colliding)",
+        "Included stress → energy builds up → exceeds rock strength",
+        "Included rock suddenly breaks & displaces → seismic waves released"
+      ]
+    },
+    {
+      uid: "w-2", booklet: "concepts", cp: "T2", tag: "WORKOUT 2 [T2 · 8 mins · 5 marks]", mins: 8,
+      question: "Refer to Table 1b (Japan vs. Ecuador, 2016). Account for the higher casualties in Place Y than in Place X with evidence. (5 marks)",
+      steps: [
+        "Step 1 — Physical Factor + Exact Magnitude Evidence",
+        "Step 2 — Building Materials/Codes + Collapsed Buildings Ratio (~78×)",
+        "Step 3 — Economic Development (GDP Ratio ~1/5) → Capital/Tech Link",
+        "Step 4 — Public Preparedness (Drills & 29-yr vs. 11-yr Gap)"
+      ],
+      checklist: [
+        "Included at least ONE physical factor (M7.8 vs. M7.0)",
+        "Included at least TWO human/socio-economic factors",
+        "Used quantitative comparisons/ratios (not just raw number copying)",
+        "Clearly explained HOW each factor leads to higher casualties"
+      ]
+    },
+    {
+      uid: "w-3", booklet: "eval", cp: "T3", tag: "WORKOUT 3 [T3 · 7 mins · 4 marks]", mins: 7,
+      question: "Refer to Table 1b. Discuss whether constructing earthquake-proof buildings is an effective way to reduce casualties in Place Y (Ecuador). (4 marks)",
+      steps: [
+        "Step 1 — Why It IS Effective (Link to ~7,000 Collapsed Buildings + Design Tech)",
+        "Step 2 — Limitation 1: Cost & LDC Capital Constraint (GDP US$6,248)",
+        "Step 3 — Limitation 2: Weak Law Enforcement of Building Codes",
+        "Step 4 — Conclusion: Need for Complementary Measures (Warning, Drills, Rescue, Aid)"
+      ],
+      checklist: [
+        "Balanced two-sided discussion (BOTH Effective AND Limitations)",
+        "Linked directly to Place Y's data (~7,000 buildings, GDP US$6,248)",
+        "Named at least 2 complementary measures (drills, warning, rescue, foreign aid)",
+        "Avoided saying buildings 'prevent earthquakes'"
+      ]
+    },
+    {
+      uid: "w-4", booklet: "eval", cp: "T4", tag: "WORKOUT 4 [T4 · 6 mins · 3 marks]", mins: 6,
+      question: "Refer to Figure 1a and Table 1b. Despite the frequent occurrence of earthquakes, many people still choose to live in Place X (Japan). Explain why. (3 marks)",
+      steps: [
+        "Step 1 — Economic Pull Factor (Quote GDP US$32,477 → Jobs & Living Standard)",
+        "Step 2 — Confidence in Tech & Mitigation (Strict Codes, Drills, Low Deaths)",
+        "Step 3 — Social/Cultural Ties OR Migration Barriers / Risk Perception"
+      ],
+      checklist: [
+        "Gave 3 distinct, well-elaborated reasons (no repetition)",
+        "Anchored at least 1–2 points directly in Table 1b evidence",
+        "Clearly explained why benefits/confidence/ties outweigh the hazard risk"
+      ]
+    }
+  ]
+};
+
+(function () {
+  "use strict";
+  const DATA = window.GEO_DATA;
+  const STORAGE_KEY = "nplc_f3_geo_u5_5_5_6_v1";
+
+  const defaultProgress = {
+    cards: {}, compares: {}, drills: {}, traps: {}, upgrades: {}, workouts: {}, theme: "light"
+  };
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultProgress);
+      return Object.assign(structuredClone(defaultProgress), JSON.parse(raw));
+    } catch { return structuredClone(defaultProgress); }
+  }
+
+  let progress = loadProgress();
+  function saveProgress() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch {}
+    updateMasteryRing();
+  }
+
+  const state = {
+    booklet: "all",
+    mode: "flashcards",
+    cp: "ALL",
+    search: "",
+    fcStatus: "all",
+    fcIndex: 0,
+    fcFlipped: false,
+    fcOrder: null
+  };
+
+  const timers = {};
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const cpMeta = (code) => DATA.meta.cps.find((c) => c.code === code) || { code, name: code, short: code, color: "#1b365d" };
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    $("#themeIcon").innerHTML = t === "dark" ? "&#9728;" : "&#9790;";
+  }
+
+  function matchesFilters(item) {
+    if (state.booklet !== "all" && item.booklet && item.booklet !== state.booklet) return false;
+    if (state.cp !== "ALL" && (item.cp || item.code) !== state.cp) return false;
+    if (state.search) {
+      const q = state.search.toLowerCase();
+      if (!JSON.stringify(item).toLowerCase().includes(q)) return false;
+    }
+    return true;
+  }
+
+  function getMatrices() {
+    const out = [];
+    if (state.booklet === "all" || state.booklet === "concepts") {
+      DATA.matrices.concepts.forEach((m) => out.push({ ...m, booklet: "concepts" }));
+    }
+    if (state.booklet === "all" || state.booklet === "eval") {
+      DATA.matrices.eval.forEach((m) => out.push({ ...m, booklet: "eval" }));
+    }
+    return out.filter(matchesFilters);
+  }
+
+  function getFiltered(key) {
+    if (key === "matrices") return getMatrices();
+    return (DATA[key] || []).filter(matchesFilters);
+  }
+
+  function updateCounts() {
+    $("#cnt-flashcards").textContent = getFiltered("flashcards").length;
+    $("#cnt-matrices").textContent = getFiltered("matrices").length;
+    $("#cnt-compare").textContent = getFiltered("compares").length;
+    $("#cnt-drills").textContent = getFiltered("drills").length;
+    $("#cnt-traps").textContent = getFiltered("traps").length;
+    $("#cnt-upgrades").textContent = getFiltered("upgrades").length;
+    $("#cnt-workouts").textContent = getFiltered("workouts").length;
+  }
+
+  function updateMasteryRing() {
+    const total = DATA.flashcards.length;
+    const mastered = DATA.flashcards.filter((c) => progress.cards[c.uid] === "mastered").length;
+    const pct = total ? Math.round((mastered / total) * 100) : 0;
+    const circ = 94.25;
+    $("#masteryRing").style.strokeDashoffset = (circ - (circ * pct) / 100).toFixed(2);
+    $("#masteryPct").textContent = pct + "%";
+  }
+
+  function renderCpRail() {
+    const bar = $("#cpFilterBar");
+    const chips = [
+      `<button class="cp-chip ${state.cp === "ALL" ? "active" : ""}" data-cp="ALL">All Units 5.5–5.6</button>`,
+      ...DATA.meta.cps.map((c) => `<button class="cp-chip ${state.cp === c.code ? "active" : ""}" data-cp="${c.code}"><span class="cp-dot" style="background:${c.color}"></span>${c.code} &middot; ${esc(c.short)}</button>`)
+    ];
+    bar.innerHTML = chips.join("");
+    bar.querySelectorAll(".cp-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cp = btn.dataset.cp;
+        state.fcIndex = 0; state.fcFlipped = false; state.fcOrder = null;
+        renderCpRail(); updateCounts(); renderStage();
+      });
+    });
+  }
+
+  function renderFlashcards(stage) {
+    let cards = getFiltered("flashcards");
+    if (state.fcStatus !== "all") {
+      cards = cards.filter((c) => {
+        const st = progress.cards[c.uid] || "unseen";
+        return st === state.fcStatus;
+      });
+    }
+    if (state.fcOrder) {
+      const map = new Map(cards.map((c) => [c.uid, c]));
+      const ordered = state.fcOrder.map((id) => map.get(id)).filter(Boolean);
+      const extras = cards.filter((c) => !state.fcOrder.includes(c.uid));
+      cards = [...ordered, ...extras];
+    }
+    if (state.fcIndex >= cards.length) state.fcIndex = Math.max(0, cards.length - 1);
+
+    let html = `
+      <div class="section-head">
+        <div>
+          <h2>Active-Recall Flashcards</h2>
+          <p class="section-desc">Click card or press <kbd>Space</kbd> to flip. Rate each card to track your mastery.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="shuffleFc">Shuffle Deck</button>
+        </div>
+      </div>
+      <div class="fc-toolbar">
+        <div class="fc-filters">
+          ${["all","unseen","review","learning","mastered"].map((st) => `
+            <button class="fc-pill ${state.fcStatus === st ? "active" : ""}" data-st="${st}">
+              ${st === "all" ? "All" : st === "unseen" ? "Unseen" : st === "review" ? "Needs Review" : st === "learning" ? "Still Learning" : "Mastered"}
+            </button>`).join("")}
+        </div>
+        <span style="font-size:13px;color:var(--ink-muted);font-weight:600;">${cards.length ? `${state.fcIndex + 1} / ${cards.length}` : "0 cards"}</span>
+      </div>`;
+
+    if (!cards.length) {
+      html += `<div class="empty-state"><h3>No flashcards match this filter</h3><p>Try switching Part A/B, topic chip, status filter, or clearing your search.</p></div>`;
+      stage.innerHTML = html;
+      bindFcCommon(cards);
+      return;
+    }
+
+    const card = cards[state.fcIndex];
+    const meta = cpMeta(card.cp);
+    const curSt = progress.cards[card.uid] || "unseen";
+    const partLabel = card.booklet === "concepts" ? "Part A · Core Concepts" : "Part B · Mitigation & U5.6";
+
+    html += `<div class="fc-stage">
+      <div class="fc-card" id="fcCard" tabindex="0">
+        <div>
+          <div class="fc-top">
+            <span class="badge"><span class="cp-dot" style="background:${meta.color}"></span>${esc(card.tag)}</span>
+            <span class="badge">${partLabel}</span>
+          </div>`;
+
+    if (!state.fcFlipped) {
+      html += `
+          <h3 class="fc-title">${esc(card.frontTitle)}</h3>
+          <p class="fc-question">${esc(card.frontQ)}</p>
+        </div>
+        <div class="fc-hint">Click anywhere on card or press <kbd>Space</kbd> to reveal model answer &amp; exam trap</div>`;
+    } else {
+      html += `<h3 class="fc-title" style="font-size:17px;margin-bottom:14px;">${esc(card.frontTitle)}</h3>`;
+      card.sections.forEach((sec) => {
+        const cls = sec.type === "trap" ? "trap" : sec.type === "cue" ? "cue" : "";
+        html += `<div class="fc-section ${cls}"><div class="fc-section-label">${esc(sec.label)}</div><p>${esc(sec.text)}</p></div>`;
+      });
+      html += `</div><div class="fc-hint">Click card or press <kbd>Space</kbd> to flip back</div>`;
+    }
+
+    html += `</div>
+      <div class="fc-controls">
+        <div style="display:flex;gap:8px;">
+          <button class="btn" id="fcPrev">&larr; Prev</button>
+          <button class="btn" id="fcNext">Next &rarr;</button>
+        </div>
+        <div class="fc-rate">
+          <button class="btn btn-sm ${curSt === "review" ? "btn-crimson" : ""}" data-rate="review">Needs Review</button>
+          <button class="btn btn-sm ${curSt === "learning" ? "btn-amber" : ""}" data-rate="learning">Still Learning</button>
+          <button class="btn btn-sm ${curSt === "mastered" ? "btn-emerald" : ""}" data-rate="mastered">&#10003; Mastered</button>
+        </div>
+      </div>
+    </div>`;
+
+    stage.innerHTML = html;
+    bindFcCommon(cards);
+
+    $("#fcCard").addEventListener("click", () => { state.fcFlipped = !state.fcFlipped; renderFlashcards(stage); });
+    $("#fcPrev").addEventListener("click", () => { state.fcIndex = (state.fcIndex - 1 + cards.length) % cards.length; state.fcFlipped = false; renderFlashcards(stage); });
+    $("#fcNext").addEventListener("click", () => { state.fcIndex = (state.fcIndex + 1) % cards.length; state.fcFlipped = false; renderFlashcards(stage); });
+    stage.querySelectorAll("[data-rate]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        progress.cards[card.uid] = btn.dataset.rate;
+        saveProgress();
+        if (state.fcIndex < cards.length - 1) { state.fcIndex++; state.fcFlipped = false; }
+        renderFlashcards(stage);
+      });
+    });
+  }
+
+  function bindFcCommon(cards) {
+    const sh = $("#shuffleFc");
+    if (sh) sh.addEventListener("click", () => {
+      const ids = cards.map((c) => c.uid);
+      for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+      state.fcOrder = ids; state.fcIndex = 0; state.fcFlipped = false;
+      renderFlashcards($("#mainStage"));
+    });
+    $$(".fc-pill").forEach((b) => b.addEventListener("click", () => {
+      state.fcStatus = b.dataset.st; state.fcIndex = 0; state.fcFlipped = false;
+      renderFlashcards($("#mainStage"));
+    }));
+  }
+
+  function renderMatrices(stage) {
+    const list = getMatrices();
+    let html = `<div class="section-head"><div><h2>Units 5.5 &amp; 5.6 Master Reference Matrices</h2><p class="section-desc">One-page synthesis tables covering plate mechanics, MDC vs. LDC vulnerability, mitigation evaluation, and Unit 5.6 stay factors.</p></div></div>`;
+    if (!list.length) { stage.innerHTML = html + `<div class="empty-state"><h3>No matrices match this filter</h3></div>`; return; }
+    list.forEach((m) => {
+      const bLabel = m.booklet === "concepts" ? "Part A · Core Concepts & Impacts" : "Part B · Mitigation & Unit 5.6";
+      html += `<section class="matrix-card">
+        <div class="matrix-head" style="border-top:4px solid ${m.color};">
+          <span class="badge"><span class="cp-dot" style="background:${m.color}"></span>${bLabel}</span>
+          <h3>${esc(m.title)}</h3>
+          <p>${esc(m.subtitle)}</p>
+        </div>
+        <div class="matrix-scroll"><table class="matrix-table"><thead><tr>${m.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${m.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+        <div class="matrix-tip"><strong>${esc(m.tipTitle)}:</strong> ${esc(m.tipBody)}</div>
+      </section>`;
+    });
+    stage.innerHTML = html;
+  }
+
+  function renderCompare(stage) {
+    const list = getFiltered("compares");
+    let html = `<div class="section-head"><div><h2>Compare Pairs</h2><p class="section-desc">Test your ability to contrast easily confused F3 Geography concepts, cases, and measures side-by-side.</p></div></div>`;
+    if (!list.length) { stage.innerHTML = html + `<div class="empty-state"><h3>No compare pairs match this filter</h3></div>`; return; }
+    html += `<div class="card-grid">` + list.map((item) => {
+      const done = !!progress.compares[item.uid];
+      const meta = cpMeta(item.cp);
+      return `<article class="study-card ${done ? "done" : ""}" data-uid="${item.uid}">
+        <span class="badge" style="align-self:flex-start;"><span class="cp-dot" style="background:${meta.color}"></span>${meta.code} &middot; ${esc(meta.short)}</span>
+        <h3 class="study-title">${esc(item.prompt)}</h3>
+        <div class="answer-box hidden" id="ans-${item.uid}">${esc(item.answer)}</div>
+        <div class="card-actions">
+          <button class="btn btn-sm toggle-ans" data-target="ans-${item.uid}">Reveal Contrast</button>
+          <button class="btn btn-sm ${done ? "btn-emerald" : ""} mark-cmp" data-uid="${item.uid}">${done ? "&#10003; Got It" : "Mark Got It"}</button>
+        </div>
+      </article>`;
+    }).join("") + `</div>`;
+    stage.innerHTML = html;
+    stage.querySelectorAll(".toggle-ans").forEach((b) => b.addEventListener("click", () => {
+      const el = $("#" + b.dataset.target); el.classList.toggle("hidden");
+      b.textContent = el.classList.contains("hidden") ? "Reveal Contrast" : "Hide Contrast";
+    }));
+    stage.querySelectorAll(".mark-cmp").forEach((b) => b.addEventListener("click", () => {
+      progress.compares[b.dataset.uid] = !progress.compares[b.dataset.uid]; saveProgress(); renderCompare(stage);
+    }));
+  }
+
+  function renderDrills(stage) {
+    const list = getFiltered("drills");
+    let html = `<div class="section-head"><div><h2>Real F3 Case Drills</h2><p class="section-desc">Draft your data-backed answer first (Japan, Ecuador, San Simeon, Place A vs. B), then reveal the exact marking key.</p></div></div>`;
+    if (!list.length) { stage.innerHTML = html + `<div class="empty-state"><h3>No case drills match this filter</h3></div>`; return; }
+    html += `<div class="card-grid">` + list.map((item) => {
+      const saved = progress.drills[item.uid] || { text: "", done: false };
+      const meta = cpMeta(item.cp);
+      return `<article class="study-card ${saved.done ? "done" : ""}">
+        <span class="badge" style="align-self:flex-start;"><span class="cp-dot" style="background:${meta.color}"></span>${meta.code} &middot; ${esc(meta.short)}</span>
+        <h3 class="study-title">${esc(item.clue)}</h3>
+        <p class="study-body"><strong>Task:</strong> ${esc(item.prompt)}</p>
+        <textarea class="study-textarea drill-input" data-uid="${item.uid}" placeholder="Type your notes or bullet points here...">${esc(saved.text)}</textarea>
+        <div class="answer-box hidden" id="dans-${item.uid}">${esc(item.answer)}</div>
+        <div class="card-actions">
+          <button class="btn btn-sm toggle-ans" data-target="dans-${item.uid}">Check Marking Key</button>
+          <button class="btn btn-sm ${saved.done ? "btn-emerald" : ""} mark-drill" data-uid="${item.uid}">${saved.done ? "&#10003; Completed" : "Mark Done"}</button>
+        </div>
+      </article>`;
+    }).join("") + `</div>`;
+    stage.innerHTML = html;
+    stage.querySelectorAll(".drill-input").forEach((ta) => ta.addEventListener("input", () => {
+      progress.drills[ta.dataset.uid] = { ...(progress.drills[ta.dataset.uid] || {}), text: ta.value }; saveProgress();
+    }));
+    stage.querySelectorAll(".toggle-ans").forEach((b) => b.addEventListener("click", () => {
+      const el = $("#" + b.dataset.target); el.classList.toggle("hidden");
+      b.textContent = el.classList.contains("hidden") ? "Check Marking Key" : "Hide Key";
+    }));
+    stage.querySelectorAll(".mark-drill").forEach((b) => b.addEventListener("click", () => {
+      const cur = progress.drills[b.dataset.uid] || { text: "", done: false };
+      progress.drills[b.dataset.uid] = { ...cur, done: !cur.done }; saveProgress(); renderDrills(stage);
+    }));
+  }
+
+  function renderTraps(stage) {
+    const list = getFiltered("traps");
+    let html = `<div class="section-head"><div><h2>Spot-the-Trap</h2><p class="section-desc">Every statement below contains a classic F3 Geography exam misconception or incomplete answer. Write the exact correction first.</p></div></div>`;
+    if (!list.length) { stage.innerHTML = html + `<div class="empty-state"><h3>No exam traps match this filter</h3></div>`; return; }
+    html += `<div class="card-grid">` + list.map((item) => {
+      const saved = progress.traps[item.uid] || { text: "", done: false };
+      const meta = cpMeta(item.cp);
+      return `<article class="study-card ${saved.done ? "done" : ""}">
+        <span class="badge" style="align-self:flex-start;"><span class="cp-dot" style="background:${meta.color}"></span>${esc(item.tag)}</span>
+        <div class="trap-quote">${esc(item.statement)}</div>
+        <textarea class="study-textarea trap-input" data-uid="${item.uid}" placeholder="Spot the error and write the fix...">${esc(saved.text)}</textarea>
+        <div class="answer-box hidden" id="tans-${item.uid}">${esc(item.fix)}</div>
+        <div class="card-actions">
+          <button class="btn btn-sm toggle-ans" data-target="tans-${item.uid}">Reveal Fix</button>
+          <button class="btn btn-sm ${saved.done ? "btn-emerald" : ""} mark-trap" data-uid="${item.uid}">${saved.done ? "&#10003; Fixed" : "Mark Fixed"}</button>
+        </div>
+      </article>`;
+    }).join("") + `</div>`;
+    stage.innerHTML = html;
+    stage.querySelectorAll(".trap-input").forEach((ta) => ta.addEventListener("input", () => {
+      progress.traps[ta.dataset.uid] = { ...(progress.traps[ta.dataset.uid] || {}), text: ta.value }; saveProgress();
+    }));
+    stage.querySelectorAll(".toggle-ans").forEach((b) => b.addEventListener("click", () => {
+      const el = $("#" + b.dataset.target); el.classList.toggle("hidden");
+      b.textContent = el.classList.contains("hidden") ? "Reveal Fix" : "Hide Fix";
+    }));
+    stage.querySelectorAll(".mark-trap").forEach((b) => b.addEventListener("click", () => {
+      const cur = progress.traps[b.dataset.uid] || { text: "", done: false };
+      progress.traps[b.dataset.uid] = { ...cur, done: !cur.done }; saveProgress(); renderTraps(stage);
+    }));
+  }
+
+  function renderUpgrades(stage) {
+    const list = getFiltered("upgrades");
+    let html = `<div class="section-head"><div><h2>Answer Upgrade Studio</h2><p class="section-desc">Transform weak, vague Form 3 answers into full-mark DBQ responses using geographical terminology, ratios, and two-sided evaluation.</p></div></div>`;
+    if (!list.length) { stage.innerHTML = html + `<div class="empty-state"><h3>No answer upgrades match this filter</h3></div>`; return; }
+    html += `<div class="card-grid">` + list.map((item) => {
+      const saved = progress.upgrades[item.uid] || { text: "", done: false };
+      const meta = cpMeta(item.cp);
+      return `<article class="study-card ${saved.done ? "done" : ""}">
+        <span class="badge" style="align-self:flex-start;"><span class="cp-dot" style="background:${meta.color}"></span>${esc(item.tag)}</span>
+        <div class="weak-box">${esc(item.weak)}</div>
+        <p class="study-body"><strong>Upgrade cue:</strong> ${esc(item.cue)}</p>
+        <textarea class="study-textarea upg-input" data-uid="${item.uid}" placeholder="Rewrite the upgraded full-mark answer...">${esc(saved.text)}</textarea>
+        <div class="answer-box hidden" id="uans-${item.uid}">${esc(item.model)}</div>
+        <div class="card-actions">
+          <button class="btn btn-sm toggle-ans" data-target="uans-${item.uid}">Compare Model Answer</button>
+          <button class="btn btn-sm ${saved.done ? "btn-emerald" : ""} mark-upg" data-uid="${item.uid}">${saved.done ? "&#10003; Upgraded" : "Mark Upgraded"}</button>
+        </div>
+      </article>`;
+    }).join("") + `</div>`;
+    stage.innerHTML = html;
+    stage.querySelectorAll(".upg-input").forEach((ta) => ta.addEventListener("input", () => {
+      progress.upgrades[ta.dataset.uid] = { ...(progress.upgrades[ta.dataset.uid] || {}), text: ta.value }; saveProgress();
+    }));
+    stage.querySelectorAll(".toggle-ans").forEach((b) => b.addEventListener("click", () => {
+      const el = $("#" + b.dataset.target); el.classList.toggle("hidden");
+      b.textContent = el.classList.contains("hidden") ? "Compare Model Answer" : "Hide Model";
+    }));
+    stage.querySelectorAll(".mark-upg").forEach((b) => b.addEventListener("click", () => {
+      const cur = progress.upgrades[b.dataset.uid] || { text: "", done: false };
+      progress.upgrades[b.dataset.uid] = { ...cur, done: !cur.done }; saveProgress(); renderUpgrades(stage);
+    }));
+  }
+
+  function fmtTime(sec) {
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  }
+
+  function renderWorkouts(stage) {
+    const list = getFiltered("workouts");
+    let html = `<div class="section-head"><div><h2>Timed DBQ Workouts</h2><p class="section-desc">Practice the exact 18-mark Units 5.5 &amp; 5.6 DBQ quiz structure under exam timing with built-in self-marking checklists.</p></div></div>`;
+    if (!list.length) { stage.innerHTML = html + `<div class="empty-state"><h3>No workouts match this filter</h3></div>`; return; }
+
+    list.forEach((w) => {
+      const meta = cpMeta(w.cp);
+      const saved = progress.workouts[w.uid] || { steps: [], checks: [] };
+      if (!timers[w.uid]) timers[w.uid] = { remaining: w.mins * 60, running: false, intervalId: null };
+      const t = timers[w.uid];
+
+      html += `<section class="workout-card">
+        <div class="workout-top">
+          <span class="badge"><span class="cp-dot" style="background:${meta.color}"></span>${esc(w.tag)}</span>
+          <div class="timer-box">
+            <span id="time-${w.uid}">${fmtTime(t.remaining)}</span>
+            <button class="btn btn-sm btn-primary timer-toggle" data-uid="${w.uid}">${t.running ? "Pause" : "Start"}</button>
+            <button class="btn btn-sm timer-reset" data-uid="${w.uid}" data-mins="${w.mins}">Reset</button>
+          </div>
+        </div>
+        <div class="workout-q" style="white-space:pre-line;">${esc(w.question)}</div>
+        <div class="step-grid">
+          ${w.steps.map((st, idx) => `
+            <div class="step-item">
+              <label>${esc(st)}</label>
+              <textarea class="study-textarea wo-step" data-uid="${w.uid}" data-idx="${idx}" placeholder="Plan or draft this part...">${esc((saved.steps || [])[idx] || "")}</textarea>
+            </div>`).join("")}
+        </div>
+        <div class="checklist">
+          <strong style="font-size:12.5px;color:var(--accent);margin-bottom:2px;">Self-Marking Checklist:</strong>
+          ${w.checklist.map((ck, idx) => `
+            <label><input type="checkbox" class="wo-check" data-uid="${w.uid}" data-idx="${idx}" ${(saved.checks || [])[idx] ? "checked" : ""} /> <span>${esc(ck)}</span></label>`).join("")}
+        </div>
+      </section>`;
+    });
+
+    stage.innerHTML = html;
+    stage.querySelectorAll(".wo-step").forEach((ta) => ta.addEventListener("input", () => {
+      const uid = ta.dataset.uid, idx = +ta.dataset.idx;
+      const cur = progress.workouts[uid] || { steps: [], checks: [] };
+      cur.steps[idx] = ta.value; progress.workouts[uid] = cur; saveProgress();
+    }));
+    stage.querySelectorAll(".wo-check").forEach((cb) => cb.addEventListener("change", () => {
+      const uid = cb.dataset.uid, idx = +cb.dataset.idx;
+      const cur = progress.workouts[uid] || { steps: [], checks: [] };
+      cur.checks[idx] = cb.checked; progress.workouts[uid] = cur; saveProgress();
+    }));
+    stage.querySelectorAll(".timer-toggle").forEach((btn) => btn.addEventListener("click", () => {
+      const uid = btn.dataset.uid, t = timers[uid];
+      if (t.running) {
+        clearInterval(t.intervalId); t.running = false; btn.textContent = "Start";
+      } else {
+        t.running = true; btn.textContent = "Pause";
+        t.intervalId = setInterval(() => {
+          if (t.remaining > 0) { t.remaining--; const el = $("#time-" + uid); if (el) el.textContent = fmtTime(t.remaining); }
+          else { clearInterval(t.intervalId); t.running = false; btn.textContent = "Done!"; }
+        }, 1000);
+      }
+    }));
+    stage.querySelectorAll(".timer-reset").forEach((btn) => btn.addEventListener("click", () => {
+      const uid = btn.dataset.uid, t = timers[uid];
+      clearInterval(t.intervalId); t.running = false; t.remaining = +btn.dataset.mins * 60;
+      const el = $("#time-" + uid); if (el) el.textContent = fmtTime(t.remaining);
+      const tb = stage.querySelector(`.timer-toggle[data-uid="${uid}"]`); if (tb) tb.textContent = "Start";
+    }));
+  }
+
+  function renderStage() {
+    const stage = $("#mainStage");
+    if (state.mode === "flashcards") renderFlashcards(stage);
+    else if (state.mode === "matrices") renderMatrices(stage);
+    else if (state.mode === "compare") renderCompare(stage);
+    else if (state.mode === "drills") renderDrills(stage);
+    else if (state.mode === "traps") renderTraps(stage);
+    else if (state.mode === "upgrades") renderUpgrades(stage);
+    else if (state.mode === "workouts") renderWorkouts(stage);
+  }
+
+  function openProgressModal() {
+    const body = $("#progressModalBody");
+    const fcTotal = DATA.flashcards.length;
+    const fcMastered = DATA.flashcards.filter((c) => progress.cards[c.uid] === "mastered").length;
+    const cmpDone = Object.values(progress.compares).filter(Boolean).length;
+    const drillDone = Object.values(progress.drills).filter((x) => x && x.done).length;
+    const trapDone = Object.values(progress.traps).filter((x) => x && x.done).length;
+    const upgDone = Object.values(progress.upgrades).filter((x) => x && x.done).length;
+
+    let html = `<p style="margin:0 0 14px;font-size:13.5px;color:var(--ink-secondary);">
+      <strong>Flashcards Mastered:</strong> ${fcMastered}/${fcTotal} &middot;
+      <strong>Compares:</strong> ${cmpDone}/${DATA.compares.length} &middot;
+      <strong>Drills:</strong> ${drillDone}/${DATA.drills.length} &middot;
+      <strong>Traps:</strong> ${trapDone}/${DATA.traps.length} &middot;
+      <strong>Upgrades:</strong> ${upgDone}/${DATA.upgrades.length}
+    </p><h3 style="margin:0 0 10px;font-size:14px;color:var(--ink-secondary);">Flashcard Mastery by Topic</h3>`;
+
+    DATA.meta.cps.forEach((cp) => {
+      const sub = DATA.flashcards.filter((c) => c.cp === cp.code);
+      const m = sub.filter((c) => progress.cards[c.uid] === "mastered").length;
+      const pct = sub.length ? Math.round((m / sub.length) * 100) : 0;
+      html += `<div class="cp-stat-item">
+        <div class="cp-stat-head"><span>${cp.code} &middot; ${esc(cp.name)}</span><span>${m}/${sub.length} (${pct}%)</span></div>
+        <div class="cp-bar"><div class="cp-bar-fill" style="width:${pct}%;background:${cp.color};"></div></div>
+      </div>`;
+    });
+    body.innerHTML = html;
+    $("#progressModal").classList.remove("hidden");
+  }
+
+  // Event bindings
+  $$(".booklet-btn").forEach((btn) => btn.addEventListener("click", () => {
+    $$(".booklet-btn").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+    btn.classList.add("active"); btn.setAttribute("aria-selected", "true");
+    state.booklet = btn.dataset.booklet; state.fcIndex = 0; state.fcFlipped = false;
+    updateCounts(); renderStage();
+  }));
+
+  $$(".mode-tab").forEach((tab) => tab.addEventListener("click", () => {
+    $$(".mode-tab").forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    state.mode = tab.dataset.mode;
+    renderStage();
+  }));
+
+  $("#globalSearch").addEventListener("input", (e) => {
+    state.search = e.target.value.trim();
+    $("#clearSearch").classList.toggle("hidden", !state.search);
+    state.fcIndex = 0; state.fcFlipped = false;
+    updateCounts(); renderStage();
+  });
+  $("#clearSearch").addEventListener("click", () => {
+    $("#globalSearch").value = ""; state.search = "";
+    $("#clearSearch").classList.add("hidden");
+    updateCounts(); renderStage();
+  });
+
+  $("#themeToggle").addEventListener("click", () => {
+    progress.theme = progress.theme === "dark" ? "light" : "dark";
+    applyTheme(progress.theme); saveProgress();
+  });
+
+  $("#progressBtn").addEventListener("click", openProgressModal);
+  $("#closeProgressModal").addEventListener("click", () => $("#progressModal").classList.add("hidden"));
+  $("#doneProgressBtn").addEventListener("click", () => $("#progressModal").classList.add("hidden"));
+  $("#resetProgressBtn").addEventListener("click", () => {
+    if (confirm("Reset all your F3 Geography revision progress?")) {
+      const th = progress.theme;
+      progress = structuredClone(defaultProgress); progress.theme = th;
+      saveProgress(); openProgressModal(); renderStage();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+    if (state.mode !== "flashcards") return;
+    if (e.code === "Space") { e.preventDefault(); const c = $("#fcCard"); if (c) c.click(); }
+    else if (e.code === "ArrowRight") { const n = $("#fcNext"); if (n) n.click(); }
+    else if (e.code === "ArrowLeft") { const p = $("#fcPrev"); if (p) p.click(); }
+  });
+
+  // Init
+  applyTheme(progress.theme);
+  renderCpRail();
+  updateCounts();
+  updateMasteryRing();
+  renderStage();
+})();
+</script>
+</body>
+</html>
