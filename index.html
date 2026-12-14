@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>F3 Geography — Units 5.5 &amp; 5.6 Interactive Revision Hub</title>
   <meta name="description" content="Interactive F3 Geography online revision hub for Po Leung Kuk Ngan Po Ling College: Living with Natural Hazards (Plate Tectonics, Earthquakes, Mitigation &amp; Unit 5.6)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b365d'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2393c5fd' stroke-width='2.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='20' fill='%23ffffff'%3EF3%3C/text%3E%3C/svg%3E" />
   <style>
 /* F3 Geography Units 5.5 & 5.6 Interactive Revision Hub
    Editorial Cartographic Aesthetic — Matching F6 HKDSE Study Studio */
@@ -316,12 +317,79 @@ html, body {
 .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 kbd { padding: 1px 5px; border: 1px solid var(--border-strong); border-radius: 4px; font-family: var(--font-mono); font-size: 11px; background: var(--surface-subtle); }
 
+/* Embedded Figures, Maps, Exam Tables & Zoom Lightbox */
+.card-grid-wide { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); }
+.visual-stack { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 6px; }
+.visual-stack.padded { padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--surface-subtle); margin: 0; }
+.fig-strip { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.fig-strip.two-col { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+.fig-box {
+  margin: 0; background: var(--surface-subtle); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); overflow: hidden; cursor: zoom-in;
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+.fig-box:hover, .fig-box:focus-visible {
+  outline: none; border-color: var(--accent); box-shadow: var(--shadow-sm);
+}
+.fig-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 7px 11px; border-bottom: 1px solid var(--border); background: var(--surface);
+}
+.fig-badge {
+  padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+  background: var(--accent-soft); color: var(--accent); flex-shrink: 0; white-space: nowrap;
+}
+.fig-title-text {
+  font-size: 12.5px; font-weight: 700; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.zoom-hint { font-size: 11px; font-weight: 700; color: var(--ink-muted); flex-shrink: 0; white-space: nowrap; }
+.fig-img-wrap {
+  background: #ffffff; color: #14223b; padding: 6px; display: flex; justify-content: center; align-items: center;
+}
+.fig-img-wrap img { width: 100%; height: auto; display: block; border-radius: 4px; }
+.fig-box.fc-fig .fig-img-wrap img { max-height: 250px; width: auto; max-width: 100%; object-fit: contain; }
+.fig-cap {
+  font-size: 11.5px; padding: 6px 10px; color: var(--ink-secondary);
+  border-top: 1px solid var(--border); line-height: 1.4;
+}
+
+.data-table-wrap {
+  overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.data-table-title {
+  background: var(--surface-tint); padding: 7px 11px; font-size: 12px;
+  font-weight: 800; color: var(--accent); border-bottom: 1px solid var(--border);
+}
+.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.data-table th, .data-table td {
+  padding: 7px 10px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+  text-align: left; vertical-align: top; color: var(--ink);
+}
+.data-table th:last-child, .data-table td:last-child { border-right: none; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table th { background: var(--surface-subtle); font-weight: 700; font-size: 12px; }
+.data-table tbody tr:nth-child(even) td { background: var(--surface-subtle); }
+.data-table td:first-child { font-weight: 700; min-width: 125px; }
+
+.modal-card.lightbox-card { max-width: 1060px; width: 100%; }
+.lightbox-body {
+  background: #ffffff; padding: 12px; display: flex; justify-content: center;
+  align-items: center; max-height: 76vh; overflow: auto;
+}
+#lightboxImg { width: 100%; height: auto; max-height: 72vh; object-fit: contain; display: block; }
+
+@media (max-width: 960px) {
+  .card-grid-wide { grid-template-columns: 1fr; }
+}
 @media (max-width: 640px) {
   .masthead-inner { padding: 10px 14px; }
   .toolbar-inner, .cp-rail-inner, .stage { padding-left: 14px; padding-right: 14px; }
   .fc-card { padding: 18px; min-height: 260px; }
   .fc-title { font-size: 18px; }
-  .card-grid { grid-template-columns: 1fr; }
+  .card-grid, .card-grid-wide { grid-template-columns: 1fr; }
 }
   </style>
 </head>
@@ -438,6 +506,23 @@ kbd { padding: 1px 5px; border: 1px solid var(--border-strong); border-radius: 4
     </div>
   </div>
 
+  <!-- Figure Zoom Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal-card lightbox-card">
+      <div class="modal-header">
+        <h2 id="lightboxTitle">Figure Preview</h2>
+        <button id="closeLightboxModal" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="modal-footer" style="gap:14px;">
+        <p id="lightboxCaption" style="margin:0;font-size:13px;color:var(--ink-secondary);flex:1;"></p>
+        <button id="doneLightboxBtn" class="btn btn-primary btn-sm" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
 <script>
 window.GEO_DATA = {
   meta: {
@@ -452,6 +537,107 @@ window.GEO_DATA = {
     ]
   },
 
+  figures: {
+    fig0a: {
+      id: "fig0a",
+      badge: "Figure 0a",
+      title: "Plate Boundaries (Convergent Subduction) & Focus vs. Epicentre",
+      src: "figures/fig0a-plate-boundaries-focus.svg",
+      caption: "Oceanic crust (5–10 km) is denser and subducts under thick continental crust (30–70 km); shallow focus (<70 km) causes stronger surface shaking."
+    },
+    fig1a: {
+      id: "fig1a",
+      badge: "Figure 1a",
+      title: "Tectonic Setting of Place X (Kumamoto, SW Japan)",
+      src: "figures/fig1a-japan-plates.svg",
+      caption: "Convergent plate boundary between the Eurasian Plate and Philippine Plate in SW Japan (Kyushu). Coastlines: Natural Earth 1:50m; Boundaries: Bird (2002)."
+    },
+    fig1b: {
+      id: "fig1b",
+      badge: "Figure 1b",
+      title: "Pacific Ring of Fire: Place X (Japan 2016) vs. Place Y (Ecuador 2016)",
+      src: "figures/fig1b-pacific-ring-cases.svg",
+      caption: "Convergent plate boundaries around the Pacific rim comparing an MDC (Japan: M7.0, 49 deaths) and an LDC (Ecuador: M7.8, 661 deaths)."
+    },
+    fig2b: {
+      id: "fig2b",
+      badge: "Figure 2b",
+      title: "Earthquake Belts & Plate Boundaries in North & South America",
+      src: "figures/fig2b-americas-belts.svg",
+      caption: "Uneven linear seismic belts concentrated along western coastal plate boundaries; San Simeon lies on a transform boundary."
+    },
+    fig2c: {
+      id: "fig2c",
+      badge: "Figure 2c",
+      title: "San Simeon Earthquake (22 Dec 2003): Location & Distance",
+      src: "figures/fig2c-san-simeon-map.svg",
+      caption: "Transform fault (Pacific Plate sliding past North American Plate): epicentre 9.7 km NE of San Simeon and >320 km from San Francisco and Los Angeles."
+    },
+    fig3a: {
+      id: "fig3a",
+      badge: "Figure 3a",
+      title: "Earthquake Mitigation Framework: Preventive, Protective & Remedial",
+      src: "figures/fig3a-mitigation-framework.svg",
+      caption: "Effective hazard management combines measures before, during, and after an earthquake; no single measure works alone."
+    },
+    fig3b_quiz: {
+      id: "fig3b_quiz",
+      badge: "Figure 3b",
+      title: "Proposed Hospital Structural Upgrades (A, B & C)",
+      src: "figures/fig3b-hospital-upgrades.svg",
+      caption: "Examine Upgrades A (steel cross-bracing), B (internal dampers), and C (rubber base isolators) to identify each protective principle."
+    },
+    fig3b_labeled: {
+      id: "fig3b_labeled",
+      badge: "Figure 3b (Key)",
+      title: "Three Earthquake-Proof Protective Principles (Annotated)",
+      src: "figures/fig3b-earthquake-proof-labeled.svg",
+      caption: "Seismic resistance (frame flexes without breaking), seismic damping (absorbs wave energy), and seismic isolation (base pads decouple ground motion)."
+    }
+  },
+
+  tables: {
+    table1b: {
+      title: "Table 1b — Comparison of Place X (Japan 2016) and Place Y (Ecuador 2016)",
+      headers: ["Indicator", "Place X · Japan (MDC)", "Place Y · Ecuador (LDC)"],
+      rows: [
+        ["Plates & Boundary", "Eurasian & Philippine Plates (Convergent)", "Nazca & South American Plates (Convergent)"],
+        ["Magnitude (Richter scale)", "M7.0", "M7.8 (stronger energy release)"],
+        ["Deaths", "49", "661"],
+        ["Collapsed Buildings", "~90", "~7,000 (~78× Place X)"],
+        ["Shelter / Displacement", "Temporary disruption; rapid local response", "28,000+ people in temporary shelters"],
+        ["GDP per Capita (US$)", "US$32,477", "US$6,248 (~1/5 of Place X)"],
+        ["Building Materials & Codes", "Steel & reinforced concrete; strict codes enforced", "Unreinforced brick, stone & concrete; weak enforcement"],
+        ["Earthquake Drills & Last Quake", "Regular nationwide drills · Last major: 2005 (11-yr gap)", "Rare drills · Last major: 1987 (29-yr gap)"]
+      ]
+    },
+    table2ab: {
+      title: "Table 2 — Vulnerability Comparison: Place A vs. Place B (Test 5.6)",
+      headers: ["Socio-Economic / Preparedness Indicator", "Place A (Higher Vulnerability)", "Place B (Lower Vulnerability)"],
+      rows: [
+        ["Population Density", "8,530 people/km² (~6× Place B)", "1,340 people/km²"],
+        ["GDP per Capita (US$)", "US$3,260 (<1/10 of Place B)", "US$38,780"],
+        ["Scientists & Engineers", "0.2 / 1,000 people", "4 / 1,000 people (20× Place A)"],
+        ["Common Building Materials", "Stone, brick & wood (weak)", "Steel & reinforced concrete"],
+        ["Earthquake Drills", "None", "2× per year (regular)"],
+        ["Literacy Rate", "23% (~1/4 of Place B)", "100%"],
+        ["Insurance Coverage", "5%", "74% (~15× Place A)"]
+      ]
+    },
+    table2c: {
+      title: "Table 2c — San Simeon Earthquake Case Data (22 Dec 2003, CA, USA)",
+      headers: ["Category", "Case Study Detail / Evidence"],
+      rows: [
+        ["Plate Boundary & Tectonics", "Transform boundary: Pacific Plate & North American Plate sliding past each other"],
+        ["Magnitude & Time", "M6.5 at 11:15 a.m. (daytime — residents awake and alert)"],
+        ["Epicentre & Location", "9.7 km NE of San Simeon; >320 km from both Los Angeles & San Francisco"],
+        ["Demographics & Economy", "Town pop. 445 · GDP/capita US$34,805 · 100% high-school education"],
+        ["Direct Impacts", "2 deaths, 40 injured, 46 buildings damaged, cracked airport runway"],
+        ["Indirect Impacts", "Power blackouts affecting 10,000+ homes"]
+      ]
+    }
+  },
+
   matrices: {
     concepts: [
       {
@@ -459,6 +645,7 @@ window.GEO_DATA = {
         title: "T1 — PLATE TECTONICS, BOUNDARIES & EARTHQUAKE FORMATION",
         subtitle: "Part A Foundation: Earth layers, crust types, three plate boundaries, global distribution & the 5-step earthquake formation chain.",
         color: "#991B1B",
+        figures: ["fig0a", "fig1a", "fig2b"],
         headers: ["Core Topic", "Key Terms & Examples", "Exact Process / Mechanism (→)", "Classic F3 DBQ Trap"],
         rows: [
           ["Earth Layers &\nCrust Types",
@@ -486,6 +673,8 @@ window.GEO_DATA = {
         title: "T2 — EARTHQUAKE IMPACTS & WHY LOSSES DIFFER (MDC vs. LDC)",
         subtitle: "Part A Comparison: Focus/epicentre, physical vs. human vulnerability factors, and real F3 case studies (Japan 2016, Ecuador 2016, San Simeon 2003).",
         color: "#1D4ED8",
+        figures: ["fig1b", "fig2c"],
+        table: "table1b",
         headers: ["Factor Group", "Key Indicators in DBQ Tables", "How It Increases Casualties / Damage (→)", "Real F3 Case Evidence"],
         rows: [
           ["Physical\nFactors",
@@ -515,6 +704,7 @@ window.GEO_DATA = {
         title: "T3 — MITIGATION MEASURES: PREVENTIVE, PROTECTIVE & REMEDIAL",
         subtitle: "Part B Evaluation: How each measure reduces earthquake losses AND why a single measure has limitations (especially in LDCs).",
         color: "#0F766E",
+        figures: ["fig3a", "fig3b_labeled"],
         headers: ["Category", "Specific Measures", "How It Reduces Losses (Effectiveness)", "Limitations / Constraints (For 'Discuss')"],
         rows: [
           ["Preventive\n(Before quake)",
@@ -538,6 +728,7 @@ window.GEO_DATA = {
         title: "T4 — UNIT 5.6: WHY PEOPLE STILL LIVE IN HAZARD-PRONE AREAS",
         subtitle: "Part B Unit 5.6: Economic, technological, social/cultural, political, and perceptual reasons people stay in high-risk zones like Japan or California.",
         color: "#B45309",
+        table: "table1b",
         headers: ["Reason Category", "Core Explanation", "Link to Data / Real Examples", "Common Mistake to Avoid"],
         rows: [
           ["Economic\nBenefits",
@@ -565,17 +756,17 @@ window.GEO_DATA = {
 
   flashcards: [
     // T1 (6 cards - concepts)
-    { uid: "f-1", booklet: "concepts", cp: "T1", num: 1, tag: "T1 · EARTH STRUCTURE (1/6)", frontTitle: "OCEANIC vs. CONTINENTAL CRUST", frontQ: "Compare oceanic and continental crust in thickness and density. Which one subducts?", sections: [
+    { uid: "f-1", booklet: "concepts", cp: "T1", num: 1, tag: "T1 · EARTH STRUCTURE (1/6)", frontTitle: "OCEANIC vs. CONTINENTAL CRUST", frontQ: "Compare oceanic and continental crust in thickness and density. Which one subducts?", backFigure: "fig0a", sections: [
       { label: "Process / Concept", type: "primary", text: "Oceanic crust is THINNER (5–10 km) but DENSER. Continental crust is THICKER (30–70 km) but LESS DENSE. When they collide, the denser oceanic crust always subducts (sinks) beneath the continental crust." },
       { label: "Common Exam Trap", type: "trap", text: "Students often assume thicker = heavier/denser. Wrong! Thin oceanic crust is denser." },
       { label: "DBQ Answer Cue", type: "cue", text: "Use the exact words 'denser oceanic plate subducts beneath less dense continental plate'." }
     ]},
-    { uid: "f-2", booklet: "concepts", cp: "T1", num: 2, tag: "T1 · PLATE BOUNDARIES (2/6)", frontTitle: "THREE TYPES OF PLATE BOUNDARIES", frontQ: "Name the three plate boundaries, how plates move at each, and give one real example of each.", sections: [
+    { uid: "f-2", booklet: "concepts", cp: "T1", num: 2, tag: "T1 · PLATE BOUNDARIES (2/6)", frontTitle: "THREE TYPES OF PLATE BOUNDARIES", frontQ: "Name the three plate boundaries, how plates move at each, and give one real example of each.", backFigure: "fig0a", sections: [
       { label: "Process / Concept", type: "primary", text: "• Convergent (collide): plates move towards each other (e.g. Japan: Eurasian + Philippine; Ecuador: Nazca + South American).\n• Divergent (move apart): plates pull away (e.g. Mid-Atlantic Ridge).\n• Transform (slide past): plates slide horizontally past each other (e.g. San Simeon / California: Pacific + North American)." },
       { label: "Common Exam Trap", type: "trap", text: "Thinking earthquakes ONLY happen at convergent boundaries. Strong earthquakes occur at ALL three boundaries (especially convergent and transform)!" },
       { label: "DBQ Answer Cue", type: "cue", text: "Check the map arrows/locations carefully before naming the boundary type." }
     ]},
-    { uid: "f-3", booklet: "concepts", cp: "T1", num: 3, tag: "T1 · MAP SKILLS (3/6)", frontTitle: "GLOBAL DISTRIBUTION OF EARTHQUAKES", frontQ: "How do you describe the distribution pattern of earthquakes on a world or regional map (2–3 marks)?", sections: [
+    { uid: "f-3", booklet: "concepts", cp: "T1", num: 3, tag: "T1 · MAP SKILLS (3/6)", frontTitle: "GLOBAL DISTRIBUTION OF EARTHQUAKES", frontQ: "How do you describe the distribution pattern of earthquakes on a world or regional map (2–3 marks)?", frontFigure: "fig2b", sections: [
       { label: "Process / Concept", type: "primary", text: "1. Unevenly distributed across the Earth.\n2. Concentrated in narrow, linear belts along plate boundaries.\n3. Especially dense around the Pacific Ocean — the Pacific Ring of Fire (e.g. Japan, western coasts of North and South America).\n4. Few or no major earthquakes in stable plate interiors." },
       { label: "Common Exam Trap", type: "trap", text: "Only writing 'around the Pacific' without stating the spatial pattern ('uneven', 'linear belts along plate boundaries')." },
       { label: "DBQ Answer Cue", type: "cue", text: "Pattern + Location = full marks: 'Unevenly distributed in linear belts along the western coast of North and South America (plate boundaries).'" }
@@ -585,12 +776,12 @@ window.GEO_DATA = {
       { label: "Common Exam Trap", type: "trap", text: "Writing 'plates hit each other and shake the ground' — too vague! You must show stress → energy buildup → rock breaks → seismic waves." },
       { label: "DBQ Answer Cue", type: "cue", text: "Memorise the 5 magic phrases: (1) plates collide/slide, (2) stress applied, (3) energy builds up, (4) exceeds rock strength → breaks & displaces, (5) seismic waves released." }
     ]},
-    { uid: "f-5", booklet: "concepts", cp: "T1", num: 5, tag: "T1 · CASE PLATES (5/6)", frontTitle: "KEY PLATE PAIRS TO KNOW FOR F3", frontQ: "Name the two interacting plates for: (1) Japan (Place X), (2) Ecuador (Place Y), (3) San Simeon, USA.", sections: [
+    { uid: "f-5", booklet: "concepts", cp: "T1", num: 5, tag: "T1 · CASE PLATES (5/6)", frontTitle: "KEY PLATE PAIRS TO KNOW FOR F3", frontQ: "Name the two interacting plates for: (1) Japan (Place X), (2) Ecuador (Place Y), (3) San Simeon, USA.", backFigure: "fig1b", sections: [
       { label: "Process / Concept", type: "primary", text: "• Japan (Kumamoto / Place X): Eurasian Plate & Philippine Plate (convergent).\n• Ecuador (Place Y): Nazca Plate & South American Plate (convergent).\n• San Simeon, California (USA): Pacific Plate & North American Plate (transform)." },
       { label: "Common Exam Trap", type: "trap", text: "Calling the Philippine Plate the 'Pacific Plate' for Kumamoto (SW Japan) — check Figure 1a carefully!" },
       { label: "DBQ Answer Cue", type: "cue", text: "Always spell plate names accurately with capital letters (e.g. Eurasian Plate)." }
     ]},
-    { uid: "f-6", booklet: "concepts", cp: "T1", num: 6, tag: "T1 · KEY TERMS (6/6)", frontTitle: "FOCUS vs. EPICENTRE vs. MAGNITUDE", frontQ: "Distinguish between focus, epicentre, and magnitude (Richter scale).", sections: [
+    { uid: "f-6", booklet: "concepts", cp: "T1", num: 6, tag: "T1 · KEY TERMS (6/6)", frontTitle: "FOCUS vs. EPICENTRE vs. MAGNITUDE", frontQ: "Distinguish between focus, epicentre, and magnitude (Richter scale).", backFigure: "fig0a", sections: [
       { label: "Process / Concept", type: "primary", text: "• Focus: the exact point UNDERGROUND where rocks break and energy is first released.\n• Epicentre: the point on the EARTH'S SURFACE directly above the focus (usually experiences the strongest shaking).\n• Magnitude: measures the total amount of energy released by an earthquake (measured on the Richter scale)." },
       { label: "Common Exam Trap", type: "trap", text: "Confusing focus (underground) with epicentre (on the surface), or thinking depth of focus doesn't matter (shallower focus = stronger surface shaking!)." },
       { label: "DBQ Answer Cue", type: "cue", text: "In San Simeon, the epicentre was 9.7 km NE of town and >320 km from LA/SF — reducing major city damage." }
@@ -629,17 +820,17 @@ window.GEO_DATA = {
     ]},
 
     // T3 (6 cards - eval)
-    { uid: "f-13", booklet: "eval", cp: "T3", num: 13, tag: "T3 · PREVENTIVE (1/6)", frontTitle: "PREVENTIVE MEASURES (BEFORE THE QUAKE)", frontQ: "What are the 4 main preventive measures governments take BEFORE an earthquake strikes?", sections: [
+    { uid: "f-13", booklet: "eval", cp: "T3", num: 13, tag: "T3 · PREVENTIVE (1/6)", frontTitle: "PREVENTIVE MEASURES (BEFORE THE QUAKE)", frontQ: "What are the 4 main preventive measures governments take BEFORE an earthquake strikes?", backFigure: "fig3a", sections: [
       { label: "Process / Concept", type: "primary", text: "1. Land-use planning: avoid building on active fault lines or soft, waterlogged soil (liquefaction); place hospitals/schools on solid ground.\n2. Strict building codes & inspection: enforce seismic standards and inspect/strengthen old buildings.\n3. Monitoring: seismographs & GPS stations track tremors and ground movement to map high-risk zones.\n4. Preparedness: regular drills, public education, and family emergency kits." },
       { label: "Common Exam Trap", type: "trap", text: "Saying preventive measures 'stop earthquakes from happening'. Earthquakes are natural tectonic processes and CANNOT be stopped — only their DAMAGE can be reduced!" },
       { label: "DBQ Answer Cue", type: "cue", text: "Use the phrase 'reduce casualties and economic losses', never 'prevent earthquakes'." }
     ]},
-    { uid: "f-14", booklet: "eval", cp: "T3", num: 14, tag: "T3 · PROTECTIVE (2/6)", frontTitle: "THREE TYPES OF EARTHQUAKE-PROOF DESIGN", frontQ: "Explain the three protective building technologies: seismic resistance, seismic damping, and seismic isolation.", sections: [
+    { uid: "f-14", booklet: "eval", cp: "T3", num: 14, tag: "T3 · PROTECTIVE (2/6)", frontTitle: "THREE TYPES OF EARTHQUAKE-PROOF DESIGN", frontQ: "Explain the three protective building technologies: seismic resistance, seismic damping, and seismic isolation.", frontFigure: "fig3b_quiz", backFigure: "fig3b_labeled", sections: [
       { label: "Process / Concept", type: "primary", text: "• Seismic resistance: strong, flexible steel frames, reinforced concrete & cross-bracing let the frame bend instead of breaking.\n• Seismic damping: dampers built into the structure soak up/absorb vibration energy so the building sways less.\n• Seismic isolation: rubber base isolators under the building let the ground slide underneath while the building stays steady.\n• (Old buildings can also be retrofitted.)" },
       { label: "Common Exam Trap", type: "trap", text: "Thinking earthquake-proof buildings are completely rigid/stiff. Rigid brick/concrete snaps — good designs flex, absorb energy, or isolate motion!" },
       { label: "DBQ Answer Cue", type: "cue", text: "Naming 'steel frames / cross-bracing' or 'base isolators' immediately boosts your F3 DBQ and essay quality." }
     ]},
-    { uid: "f-15", booklet: "eval", cp: "T3", num: 15, tag: "T3 · PROTECTIVE (3/6)", frontTitle: "EVALUATING EARTHQUAKE-PROOF BUILDINGS IN LDCs", frontQ: "Discuss whether building earthquake-proof houses effectively reduces casualties in Place Y (Ecuador).", sections: [
+    { uid: "f-15", booklet: "eval", cp: "T3", num: 15, tag: "T3 · PROTECTIVE (3/6)", frontTitle: "EVALUATING EARTHQUAKE-PROOF BUILDINGS IN LDCs", frontQ: "Discuss whether building earthquake-proof houses effectively reduces casualties in Place Y (Ecuador).", backFigure: "fig3a", sections: [
       { label: "Process / Concept", type: "primary", text: "• Effective: directly addresses the #1 killer in Place Y (~7,000 buildings collapsed); strong structures prevent collapse.\n• Limitations: (1) Very costly — Place Y is an LDC (GDP/capita US$6,248) lacking capital & engineers; (2) Weak enforcement of building codes; (3) Cannot work alone — still needs early warning systems, drills, evacuation routes, rescue teams & foreign aid." },
       { label: "Common Exam Trap", type: "trap", text: "Writing ONLY 'Yes, it is effective' — a one-sided answer in a 'Discuss whether...' question loses evaluation marks!" },
       { label: "DBQ Answer Cue", type: "cue", text: "Always structure: Paragraph 1 = Effective (with data) → Paragraph 2 = Limitations (LDC cost + enforcement + other measures needed)." }
@@ -709,14 +900,14 @@ window.GEO_DATA = {
   ],
 
   drills: [
-    { uid: "d-1", booklet: "concepts", cp: "T1", clue: "1. [T1 · Japan — Test 5.5] Figure 1a shows Place X in southwestern Japan (Kumamoto) along a plate boundary.", prompt: "Name the two plates, boundary type, and write the 4-step formation chain.", answer: "Plates: Eurasian Plate & Philippine Plate (convergent boundary).\nProcess: Plates collide → stress applied to rock layers → energy builds up → exceeds rock strength → rock suddenly breaks & displaces → seismic waves released → earthquake." },
-    { uid: "d-2", booklet: "concepts", cp: "T1", clue: "2. [T1 · San Simeon, USA — Exam] Figure 2b shows earthquake belts along the western coast of North and South America, with San Simeon in California.", prompt: "Describe the distribution pattern (2m) & name the plates causing earthquakes in San Simeon (2m).", answer: "Distribution: Unevenly distributed; concentrated in narrow linear belts mainly along the western coast of North and South America (along plate boundaries / Pacific Ring of Fire).\nPlates: Pacific Plate & North American Plate sliding past each other at a transform boundary." },
-    { uid: "d-3", booklet: "concepts", cp: "T2", clue: "3. [T2 · Japan vs. Ecuador — Quiz] Place X (M7.0, GDP US$32,477, ~90 collapsed, 49 deaths) vs. Place Y (M7.8, GDP US$6,248, ~7,000 collapsed, 661 deaths; last quake 1987 vs. 2005).", prompt: "Give 1 physical reason and 2 human reasons with quantitative evidence for higher casualties in Place Y.", answer: "Physical: Stronger earthquake (M7.8 vs. M7.0).\nHuman 1: Weaker building codes/materials → ~7,000 buildings collapsed (~78× Place X's ~90).\nHuman 2: Lower economic development (GDP US$6,248, ~1/5 of Place X) → less capital for warning systems, codes & rescue; PLUS lower awareness (rare drills & 29-year gap since 1987 vs. 11-year gap since 2005)." },
-    { uid: "d-4", booklet: "concepts", cp: "T2", clue: "4. [T2 · Place A vs. Place B — Test 5.6] Place A: pop. density 8,530/km², GDP US$3,260, 0.2 engineers/1000, stone/brick/wood, no drills, 23% literacy, 5% insured. Place B: 1,340/km², US$38,780, 4 engineers/1000, steel/concrete, drills 2×/yr, 100% literacy, 74% insured.", prompt: "Which place suffers greater loss? Cite 3 pieces of evidence using ratios/comparisons.", answer: "Place A suffers greater loss.\n1. Pop. density is ~6× higher → more people exposed.\n2. GDP/capita is <1/10 of Place B & 20× fewer engineers → lacks capital/tech for warning systems & earthquake-proof structures.\n3. Weak building materials (stone/brick/wood) collapse easily; no drills & literacy ~1/4 → low awareness; insurance ~15× lower → slower recovery." },
-    { uid: "d-5", booklet: "concepts", cp: "T2", clue: "5. [T2 · San Simeon — Exam] M6.5 at 11:15 a.m., epicentre 9.7 km NE of San Simeon (pop. 445, GDP US$34,805, 100% high-school education), >320 km from LA & SF. Only 2 deaths, 46 buildings damaged.", prompt: "Describe the level of destruction and explain why it was low using BOTH physical & human evidence.", answer: "Level: Relatively low casualties (2 deaths, 40 injured) and limited building damage (46 buildings), though infrastructure was disrupted (runway cracks, 10,000+ blackouts).\nPhysical: Moderate magnitude (6.5), daytime (people awake/alert), epicentre far from major cities (>320 km from LA/SF).\nHuman: Very small population (445), high GDP/capita (US$34,805 → strict codes/rescue), 100% high-school education (high awareness)." },
-    { uid: "d-6", booklet: "eval", cp: "T3", clue: "6. [T3 · Ecuador Mitigation] A student argues: 'Building earthquake-proof houses is the ONLY measure Place Y needs to stop future earthquake deaths.'", prompt: "Write 2 arguments explaining why this measure alone is NOT enough in Place Y.", answer: "1. High cost & lack of capital: Place Y is an LDC (GDP/capita US$6,248) and cannot afford to rebuild or retrofit all buildings; weak enforcement of building codes may also undermine safety.\n2. Needs complementary measures: Must be combined with monitoring & early warning systems, regular earthquake drills/education, clear evacuation routes, well-equipped rescue teams, and foreign aid." },
-    { uid: "d-7", booklet: "eval", cp: "T3", clue: "7. [T3 · Protective Tech] An engineer proposes three upgrades for a hospital in an earthquake zone: steel cross-bracing, internal dampers, and rubber base isolators.", prompt: "Name each protective principle and explain briefly how it protects the hospital.", answer: "1. Steel cross-bracing = Seismic resistance (frame bends rather than snapping/collapsing).\n2. Internal dampers = Seismic damping (absorbs vibration energy to reduce swaying).\n3. Rubber base isolators = Seismic isolation (lets ground slide underneath while the building stays steady)." },
-    { uid: "d-8", booklet: "eval", cp: "T4", clue: "8. [T4 · Unit 5.6] Place X (Japan) lies right on a convergent plate boundary and had major earthquakes in 2005 and 2016, yet millions still live there.", prompt: "Give 3 well-elaborated reasons why people choose to stay (link at least 1 to Table 1b).", answer: "1. High economic development (GDP/capita US$32,477) provides jobs & a high standard of living that outweigh the risk.\n2. Confidence in modern technology & mitigation (strict earthquake-proof codes, regular drills, low death toll of 49 despite M7.0).\n3. Strong social & cultural ties to family/community/homeland (or strict immigration policies abroad / risk perception)." }
+    { uid: "d-1", booklet: "concepts", cp: "T1", figures: ["fig1a"], clue: "1. [T1 · Japan — Test 5.5] Figure 1a shows Place X in southwestern Japan (Kumamoto) along a plate boundary.", prompt: "Name the two plates, boundary type, and write the 4-step formation chain.", answer: "Plates: Eurasian Plate & Philippine Plate (convergent boundary).\nProcess: Plates collide → stress applied to rock layers → energy builds up → exceeds rock strength → rock suddenly breaks & displaces → seismic waves released → earthquake." },
+    { uid: "d-2", booklet: "concepts", cp: "T1", figures: ["fig2b"], clue: "2. [T1 · San Simeon, USA — Exam] Figure 2b shows earthquake belts along the western coast of North and South America, with San Simeon in California.", prompt: "Describe the distribution pattern (2m) & name the plates causing earthquakes in San Simeon (2m).", answer: "Distribution: Unevenly distributed; concentrated in narrow linear belts mainly along the western coast of North and South America (along plate boundaries / Pacific Ring of Fire).\nPlates: Pacific Plate & North American Plate sliding past each other at a transform boundary." },
+    { uid: "d-3", booklet: "concepts", cp: "T2", figures: ["fig1b"], table: "table1b", clue: "3. [T2 · Japan vs. Ecuador — Quiz] Place X (M7.0, GDP US$32,477, ~90 collapsed, 49 deaths) vs. Place Y (M7.8, GDP US$6,248, ~7,000 collapsed, 661 deaths; last quake 1987 vs. 2005).", prompt: "Give 1 physical reason and 2 human reasons with quantitative evidence for higher casualties in Place Y.", answer: "Physical: Stronger earthquake (M7.8 vs. M7.0).\nHuman 1: Weaker building codes/materials → ~7,000 buildings collapsed (~78× Place X's ~90).\nHuman 2: Lower economic development (GDP US$6,248, ~1/5 of Place X) → less capital for warning systems, codes & rescue; PLUS lower awareness (rare drills & 29-year gap since 1987 vs. 11-year gap since 2005)." },
+    { uid: "d-4", booklet: "concepts", cp: "T2", table: "table2ab", clue: "4. [T2 · Place A vs. Place B — Test 5.6] Place A: pop. density 8,530/km², GDP US$3,260, 0.2 engineers/1000, stone/brick/wood, no drills, 23% literacy, 5% insured. Place B: 1,340/km², US$38,780, 4 engineers/1000, steel/concrete, drills 2×/yr, 100% literacy, 74% insured.", prompt: "Which place suffers greater loss? Cite 3 pieces of evidence using ratios/comparisons.", answer: "Place A suffers greater loss.\n1. Pop. density is ~6× higher → more people exposed.\n2. GDP/capita is <1/10 of Place B & 20× fewer engineers → lacks capital/tech for warning systems & earthquake-proof structures.\n3. Weak building materials (stone/brick/wood) collapse easily; no drills & literacy ~1/4 → low awareness; insurance ~15× lower → slower recovery." },
+    { uid: "d-5", booklet: "concepts", cp: "T2", figures: ["fig2c"], table: "table2c", clue: "5. [T2 · San Simeon — Exam] M6.5 at 11:15 a.m., epicentre 9.7 km NE of San Simeon (pop. 445, GDP US$34,805, 100% high-school education), >320 km from LA & SF. Only 2 deaths, 46 buildings damaged.", prompt: "Describe the level of destruction and explain why it was low using BOTH physical & human evidence.", answer: "Level: Relatively low casualties (2 deaths, 40 injured) and limited building damage (46 buildings), though infrastructure was disrupted (runway cracks, 10,000+ blackouts).\nPhysical: Moderate magnitude (6.5), daytime (people awake/alert), epicentre far from major cities (>320 km from LA/SF).\nHuman: Very small population (445), high GDP/capita (US$34,805 → strict codes/rescue), 100% high-school education (high awareness)." },
+    { uid: "d-6", booklet: "eval", cp: "T3", figures: ["fig3a"], table: "table1b", clue: "6. [T3 · Ecuador Mitigation] A student argues: 'Building earthquake-proof houses is the ONLY measure Place Y needs to stop future earthquake deaths.'", prompt: "Write 2 arguments explaining why this measure alone is NOT enough in Place Y.", answer: "1. High cost & lack of capital: Place Y is an LDC (GDP/capita US$6,248) and cannot afford to rebuild or retrofit all buildings; weak enforcement of building codes may also undermine safety.\n2. Needs complementary measures: Must be combined with monitoring & early warning systems, regular earthquake drills/education, clear evacuation routes, well-equipped rescue teams, and foreign aid." },
+    { uid: "d-7", booklet: "eval", cp: "T3", figures: ["fig3b_quiz"], clue: "7. [T3 · Protective Tech] An engineer proposes three upgrades for a hospital in an earthquake zone: steel cross-bracing, internal dampers, and rubber base isolators.", prompt: "Name each protective principle and explain briefly how it protects the hospital.", answer: "1. Steel cross-bracing = Seismic resistance (frame bends rather than snapping/collapsing).\n2. Internal dampers = Seismic damping (absorbs vibration energy to reduce swaying).\n3. Rubber base isolators = Seismic isolation (lets ground slide underneath while the building stays steady)." },
+    { uid: "d-8", booklet: "eval", cp: "T4", figures: ["fig1a"], table: "table1b", clue: "8. [T4 · Unit 5.6] Place X (Japan) lies right on a convergent plate boundary and had major earthquakes in 2005 and 2016, yet millions still live there.", prompt: "Give 3 well-elaborated reasons why people choose to stay (link at least 1 to Table 1b).", answer: "1. High economic development (GDP/capita US$32,477) provides jobs & a high standard of living that outweigh the risk.\n2. Confidence in modern technology & mitigation (strict earthquake-proof codes, regular drills, low death toll of 49 despite M7.0).\n3. Strong social & cultural ties to family/community/homeland (or strict immigration policies abroad / risk perception)." }
   ],
 
   traps: [
@@ -733,17 +924,18 @@ window.GEO_DATA = {
   ],
 
   upgrades: [
-    { uid: "u-1", booklet: "concepts", cp: "T1", tag: "1. [T1 — Earthquake Formation]", weak: "Weak (1/4): \"The plates at Place X collide and cause an earthquake.\"", cue: "Upgrade to a full 4-mark plate tectonics chain (name plates → boundary → stress → energy → break → seismic waves):", model: "At Place X, the Eurasian Plate and Philippine Plate collide at a convergent plate boundary. Compressional stress is applied to the rock layers, causing energy to build up over time. When the stress exceeds the strength of the rock, the rock suddenly breaks and displaces. The stored energy is released as seismic waves, shaking the ground and causing an earthquake." },
-    { uid: "u-2", booklet: "concepts", cp: "T1", tag: "2. [T1 — Map Distribution]", weak: "Weak (0–1/2): \"Earthquakes are on the left side of the map.\"", cue: "Upgrade using geographical pattern terms + compass directions + plate boundaries:", model: "Earthquakes are unevenly distributed across North and South America. They are concentrated in narrow, linear belts mainly along the western coast (along plate boundaries / the Pacific Ring of Fire), while the central and eastern interiors experience very few." },
-    { uid: "u-3", booklet: "concepts", cp: "T2", tag: "3. [T2 — MDC vs. LDC Evidence]", weak: "Weak (2/5): \"Place Y has lower GDP (6,248) and higher magnitude (7.8) and 7,000 buildings collapsed, so more people died.\"", cue: "Upgrade with ratios, clear causal explanations, and both physical + human factors:", model: "Physically, Place Y experienced a stronger earthquake (M7.8 vs. M7.0 in Place X), releasing far more energy. Humanly, nearly 7,000 buildings collapsed (~78 times Place X's ~90) due to unreinforced brick/concrete and weak code enforcement, trapping residents. Moreover, Place Y's GDP per capita (US$6,248) is only ~1/5 of Place X's, limiting capital for warning systems and rescue teams. Finally, rare drills and a 29-year gap since the last major quake (1987 vs. 2005) meant lower public preparedness." },
-    { uid: "u-4", booklet: "eval", cp: "T3", tag: "4. [T3 — 'Discuss whether...' Buildings]", weak: "Weak (1–2/4): \"Yes, earthquake-proof buildings are effective because they are strong and will not fall down during an earthquake.\"", cue: "Upgrade to a balanced 4-mark evaluation (Effective + LDC Limitations + Complementary Measures):", model: "Constructing earthquake-proof buildings is effective because it directly tackles the main cause of deaths in Place Y, where nearly 7,000 buildings collapsed; flexible steel frames, cross-bracing, or base isolators help structures withstand shaking. However, it has major limitations in Place Y: as an LDC (GDP/capita US$6,248), the government lacks capital and engineers to build or retrofit structures nationwide, and weak law enforcement may undermine building codes. Therefore, it must be complemented by early warning systems, regular drills, clear evacuation routes, well-equipped rescue teams, and foreign aid." },
-    { uid: "u-5", booklet: "eval", cp: "T3", tag: "5. [T3 — 'Discuss whether...' Evacuation Routes]", weak: "Weak (1/5): \"Evacuation routes help people run to safe places so fewer people die.\"", cue: "Upgrade with suddenness limitation + LDC financial constraint + other necessary measures:", model: "Designating evacuation routes is helpful as clear signage guides residents systematically to open parks away from falling debris. However, earthquakes strike very suddenly with little warning, leaving people little time to use routes, and collapsed buildings may block roads. Furthermore, routes only work if paired with regular drills/education to raise awareness, early warning systems, earthquake-proof buildings, and efficient rescue teams — all of which require capital that an LDC like Place Y may lack without foreign aid." },
-    { uid: "u-6", booklet: "eval", cp: "T4", tag: "6. [T4 — Unit 5.6 Why People Stay]", weak: "Weak (1/3): \"People live in Place X because it is rich and they like it there.\"", cue: "Upgrade with 3 distinct, well-elaborated reasons linked to Table 1b:", model: "First, Place X (Japan) has a high level of economic development (GDP per capita US$32,477), offering abundant job opportunities and a high standard of living that outweigh the hazard risk. Second, residents have strong confidence in modern preventive and protective measures — strict earthquake-proof building codes and regular nationwide drills kept deaths relatively low (49) despite an M7.0 quake. Third, people have deep social and cultural ties to their family, community, and homeland, while strict immigration policies limit relocation choices." }
+    { uid: "u-1", booklet: "concepts", cp: "T1", figures: ["fig1a"], tag: "1. [T1 — Earthquake Formation]", weak: "Weak (1/4): \"The plates at Place X collide and cause an earthquake.\"", cue: "Upgrade to a full 4-mark plate tectonics chain (name plates → boundary → stress → energy → break → seismic waves):", model: "At Place X, the Eurasian Plate and Philippine Plate collide at a convergent plate boundary. Compressional stress is applied to the rock layers, causing energy to build up over time. When the stress exceeds the strength of the rock, the rock suddenly breaks and displaces. The stored energy is released as seismic waves, shaking the ground and causing an earthquake." },
+    { uid: "u-2", booklet: "concepts", cp: "T1", figures: ["fig2b"], tag: "2. [T1 — Map Distribution]", weak: "Weak (0–1/2): \"Earthquakes are on the left side of the map.\"", cue: "Upgrade using geographical pattern terms + compass directions + plate boundaries:", model: "Earthquakes are unevenly distributed across North and South America. They are concentrated in narrow, linear belts mainly along the western coast (along plate boundaries / the Pacific Ring of Fire), while the central and eastern interiors experience very few." },
+    { uid: "u-3", booklet: "concepts", cp: "T2", figures: ["fig1b"], table: "table1b", tag: "3. [T2 — MDC vs. LDC Evidence]", weak: "Weak (2/5): \"Place Y has lower GDP (6,248) and higher magnitude (7.8) and 7,000 buildings collapsed, so more people died.\"", cue: "Upgrade with ratios, clear causal explanations, and both physical + human factors:", model: "Physically, Place Y experienced a stronger earthquake (M7.8 vs. M7.0 in Place X), releasing far more energy. Humanly, nearly 7,000 buildings collapsed (~78 times Place X's ~90) due to unreinforced brick/concrete and weak code enforcement, trapping residents. Moreover, Place Y's GDP per capita (US$6,248) is only ~1/5 of Place X's, limiting capital for warning systems and rescue teams. Finally, rare drills and a 29-year gap since the last major quake (1987 vs. 2005) meant lower public preparedness." },
+    { uid: "u-4", booklet: "eval", cp: "T3", figures: ["fig3a"], table: "table1b", tag: "4. [T3 — 'Discuss whether...' Buildings]", weak: "Weak (1–2/4): \"Yes, earthquake-proof buildings are effective because they are strong and will not fall down during an earthquake.\"", cue: "Upgrade to a balanced 4-mark evaluation (Effective + LDC Limitations + Complementary Measures):", model: "Constructing earthquake-proof buildings is effective because it directly tackles the main cause of deaths in Place Y, where nearly 7,000 buildings collapsed; flexible steel frames, cross-bracing, or base isolators help structures withstand shaking. However, it has major limitations in Place Y: as an LDC (GDP/capita US$6,248), the government lacks capital and engineers to build or retrofit structures nationwide, and weak law enforcement may undermine building codes. Therefore, it must be complemented by early warning systems, regular drills, clear evacuation routes, well-equipped rescue teams, and foreign aid." },
+    { uid: "u-5", booklet: "eval", cp: "T3", figures: ["fig3a"], table: "table1b", tag: "5. [T3 — 'Discuss whether...' Evacuation Routes]", weak: "Weak (1/5): \"Evacuation routes help people run to safe places so fewer people die.\"", cue: "Upgrade with suddenness limitation + LDC financial constraint + other necessary measures:", model: "Designating evacuation routes is helpful as clear signage guides residents systematically to open parks away from falling debris. However, earthquakes strike very suddenly with little warning, leaving people little time to use routes, and collapsed buildings may block roads. Furthermore, routes only work if paired with regular drills/education to raise awareness, early warning systems, earthquake-proof buildings, and efficient rescue teams — all of which require capital that an LDC like Place Y may lack without foreign aid." },
+    { uid: "u-6", booklet: "eval", cp: "T4", figures: ["fig1a"], table: "table1b", tag: "6. [T4 — Unit 5.6 Why People Stay]", weak: "Weak (1/3): \"People live in Place X because it is rich and they like it there.\"", cue: "Upgrade with 3 distinct, well-elaborated reasons linked to Table 1b:", model: "First, Place X (Japan) has a high level of economic development (GDP per capita US$32,477), offering abundant job opportunities and a high standard of living that outweigh the hazard risk. Second, residents have strong confidence in modern preventive and protective measures — strict earthquake-proof building codes and regular nationwide drills kept deaths relatively low (49) despite an M7.0 quake. Third, people have deep social and cultural ties to their family, community, and homeland, while strict immigration policies limit relocation choices." }
   ],
 
   workouts: [
     {
       uid: "w-1", booklet: "concepts", cp: "T1", tag: "WORKOUT 1 [T1 · 7 mins · 6 marks]", mins: 7,
+      figures: ["fig1a"],
       question: "(a)(i) Name the two plates that caused the earthquake at Place X (Japan). (2 marks)\n(a)(ii) With reference to plate tectonics theory, explain the formation of the earthquake at Place X. (4 marks)",
       steps: [
         "Step 1 — Name the Two Specific Plates & Boundary Type",
@@ -760,6 +952,7 @@ window.GEO_DATA = {
     },
     {
       uid: "w-2", booklet: "concepts", cp: "T2", tag: "WORKOUT 2 [T2 · 8 mins · 5 marks]", mins: 8,
+      figures: ["fig1b"], table: "table1b",
       question: "Refer to Table 1b (Japan vs. Ecuador, 2016). Account for the higher casualties in Place Y than in Place X with evidence. (5 marks)",
       steps: [
         "Step 1 — Physical Factor + Exact Magnitude Evidence",
@@ -776,6 +969,7 @@ window.GEO_DATA = {
     },
     {
       uid: "w-3", booklet: "eval", cp: "T3", tag: "WORKOUT 3 [T3 · 7 mins · 4 marks]", mins: 7,
+      figures: ["fig3a"], table: "table1b",
       question: "Refer to Table 1b. Discuss whether constructing earthquake-proof buildings is an effective way to reduce casualties in Place Y (Ecuador). (4 marks)",
       steps: [
         "Step 1 — Why It IS Effective (Link to ~7,000 Collapsed Buildings + Design Tech)",
@@ -792,6 +986,7 @@ window.GEO_DATA = {
     },
     {
       uid: "w-4", booklet: "eval", cp: "T4", tag: "WORKOUT 4 [T4 · 6 mins · 3 marks]", mins: 6,
+      figures: ["fig1a"], table: "table1b",
       question: "Refer to Figure 1a and Table 1b. Despite the frequent occurrence of earthquakes, many people still choose to live in Place X (Japan). Explain why. (3 marks)",
       steps: [
         "Step 1 — Economic Pull Factor (Quote GDP US$32,477 → Jobs & Living Standard)",
@@ -913,6 +1108,52 @@ window.GEO_DATA = {
     });
   }
 
+  function renderFigureCard(figId, extraCls = "") {
+    const f = DATA.figures && DATA.figures[figId];
+    if (!f) return "";
+    return `<figure class="fig-box ${extraCls}" data-fig="${esc(f.id)}" role="button" tabindex="0" aria-label="Zoom ${esc(f.badge)}: ${esc(f.title)}">
+      <div class="fig-head">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span class="fig-badge">${esc(f.badge)}</span>
+          <span class="fig-title-text">${esc(f.title)}</span>
+        </div>
+        <span class="zoom-hint">&#128269; Zoom</span>
+      </div>
+      <div class="fig-img-wrap">
+        <img src="${esc(f.src)}" alt="${esc(f.title)}" loading="lazy" />
+      </div>
+      ${f.caption ? `<figcaption class="fig-cap">${esc(f.caption)}</figcaption>` : ""}
+    </figure>`;
+  }
+
+  function renderDataTable(tableId) {
+    const t = DATA.tables && DATA.tables[tableId];
+    if (!t) return "";
+    return `<div class="data-table-wrap">
+      <div class="data-table-title">${esc(t.title)}</div>
+      <table class="data-table">
+        <thead><tr>${t.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table>
+    </div>`;
+  }
+
+  function renderVisuals(item, opts = {}) {
+    const figs = Array.isArray(item.figures) ? item.figures : [];
+    const hasTable = !!item.table;
+    if (!figs.length && !hasTable) return "";
+    let out = `<div class="visual-stack${opts.padded ? " padded" : ""}">`;
+    if (figs.length) {
+      const stripCls = opts.twoCol && figs.length > 1 ? "fig-strip two-col" : "fig-strip";
+      out += `<div class="${stripCls}">${figs.map((fid) => renderFigureCard(fid)).join("")}</div>`;
+    }
+    if (hasTable) {
+      out += renderDataTable(item.table);
+    }
+    out += `</div>`;
+    return out;
+  }
+
   function renderFlashcards(stage) {
     let cards = getFiltered("flashcards");
     if (state.fcStatus !== "all") {
@@ -973,6 +1214,7 @@ window.GEO_DATA = {
       html += `
           <h3 class="fc-title">${esc(card.frontTitle)}</h3>
           <p class="fc-question">${esc(card.frontQ)}</p>
+          ${card.frontFigure ? `<div class="visual-stack" style="margin-top:12px;">${renderFigureCard(card.frontFigure, "fc-fig")}</div>` : ""}
         </div>
         <div class="fc-hint">Click anywhere on card or press <kbd>Space</kbd> to reveal model answer &amp; exam trap</div>`;
     } else {
@@ -981,6 +1223,9 @@ window.GEO_DATA = {
         const cls = sec.type === "trap" ? "trap" : sec.type === "cue" ? "cue" : "";
         html += `<div class="fc-section ${cls}"><div class="fc-section-label">${esc(sec.label)}</div><p>${esc(sec.text)}</p></div>`;
       });
+      if (card.backFigure) {
+        html += `<div class="visual-stack" style="margin-top:10px;">${renderFigureCard(card.backFigure, "fc-fig")}</div>`;
+      }
       html += `</div><div class="fc-hint">Click card or press <kbd>Space</kbd> to flip back</div>`;
     }
 
@@ -1001,7 +1246,11 @@ window.GEO_DATA = {
     stage.innerHTML = html;
     bindFcCommon(cards);
 
-    $("#fcCard").addEventListener("click", () => { state.fcFlipped = !state.fcFlipped; renderFlashcards(stage); });
+    $("#fcCard").addEventListener("click", (e) => {
+      if (e.target.closest(".fig-box")) return;
+      state.fcFlipped = !state.fcFlipped;
+      renderFlashcards(stage);
+    });
     $("#fcPrev").addEventListener("click", () => { state.fcIndex = (state.fcIndex - 1 + cards.length) % cards.length; state.fcFlipped = false; renderFlashcards(stage); });
     $("#fcNext").addEventListener("click", () => { state.fcIndex = (state.fcIndex + 1) % cards.length; state.fcFlipped = false; renderFlashcards(stage); });
     stage.querySelectorAll("[data-rate]").forEach((btn) => {
@@ -1040,6 +1289,7 @@ window.GEO_DATA = {
           <h3>${esc(m.title)}</h3>
           <p>${esc(m.subtitle)}</p>
         </div>
+        ${renderVisuals(m, { twoCol: true, padded: true })}
         <div class="matrix-scroll"><table class="matrix-table"><thead><tr>${m.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
         <tbody>${m.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
         <div class="matrix-tip"><strong>${esc(m.tipTitle)}:</strong> ${esc(m.tipBody)}</div>
@@ -1079,13 +1329,14 @@ window.GEO_DATA = {
     const list = getFiltered("drills");
     let html = `<div class="section-head"><div><h2>Real F3 Case Drills</h2><p class="section-desc">Draft your data-backed answer first (Japan, Ecuador, San Simeon, Place A vs. B), then reveal the exact marking key.</p></div></div>`;
     if (!list.length) { stage.innerHTML = html + `<div class="empty-state"><h3>No case drills match this filter</h3></div>`; return; }
-    html += `<div class="card-grid">` + list.map((item) => {
+    html += `<div class="card-grid card-grid-wide">` + list.map((item) => {
       const saved = progress.drills[item.uid] || { text: "", done: false };
       const meta = cpMeta(item.cp);
       return `<article class="study-card ${saved.done ? "done" : ""}">
         <span class="badge" style="align-self:flex-start;"><span class="cp-dot" style="background:${meta.color}"></span>${meta.code} &middot; ${esc(meta.short)}</span>
         <h3 class="study-title">${esc(item.clue)}</h3>
         <p class="study-body"><strong>Task:</strong> ${esc(item.prompt)}</p>
+        ${renderVisuals(item)}
         <textarea class="study-textarea drill-input" data-uid="${item.uid}" placeholder="Type your notes or bullet points here...">${esc(saved.text)}</textarea>
         <div class="answer-box hidden" id="dans-${item.uid}">${esc(item.answer)}</div>
         <div class="card-actions">
@@ -1144,13 +1395,14 @@ window.GEO_DATA = {
     const list = getFiltered("upgrades");
     let html = `<div class="section-head"><div><h2>Answer Upgrade Studio</h2><p class="section-desc">Transform weak, vague Form 3 answers into full-mark DBQ responses using geographical terminology, ratios, and two-sided evaluation.</p></div></div>`;
     if (!list.length) { stage.innerHTML = html + `<div class="empty-state"><h3>No answer upgrades match this filter</h3></div>`; return; }
-    html += `<div class="card-grid">` + list.map((item) => {
+    html += `<div class="card-grid card-grid-wide">` + list.map((item) => {
       const saved = progress.upgrades[item.uid] || { text: "", done: false };
       const meta = cpMeta(item.cp);
       return `<article class="study-card ${saved.done ? "done" : ""}">
         <span class="badge" style="align-self:flex-start;"><span class="cp-dot" style="background:${meta.color}"></span>${esc(item.tag)}</span>
         <div class="weak-box">${esc(item.weak)}</div>
         <p class="study-body"><strong>Upgrade cue:</strong> ${esc(item.cue)}</p>
+        ${renderVisuals(item)}
         <textarea class="study-textarea upg-input" data-uid="${item.uid}" placeholder="Rewrite the upgraded full-mark answer...">${esc(saved.text)}</textarea>
         <div class="answer-box hidden" id="uans-${item.uid}">${esc(item.model)}</div>
         <div class="card-actions">
@@ -1199,6 +1451,7 @@ window.GEO_DATA = {
           </div>
         </div>
         <div class="workout-q" style="white-space:pre-line;">${esc(w.question)}</div>
+        ${renderVisuals(w, { twoCol: true })}
         <div class="step-grid">
           ${w.steps.map((st, idx) => `
             <div class="step-item">
@@ -1322,6 +1575,42 @@ window.GEO_DATA = {
   $("#closeProgressModal").addEventListener("click", () => $("#progressModal").classList.add("hidden"));
   $("#doneProgressBtn").addEventListener("click", () => $("#progressModal").classList.add("hidden"));
 
+  function openLightbox(figId) {
+    const f = DATA.figures && DATA.figures[figId];
+    if (!f) return;
+    $("#lightboxTitle").textContent = `${f.badge} — ${f.title}`;
+    const img = $("#lightboxImg");
+    img.src = f.src;
+    img.alt = f.title;
+    $("#lightboxCaption").textContent = f.caption || "";
+    $("#lightboxModal").classList.remove("hidden");
+  }
+  function closeLightbox() {
+    $("#lightboxModal").classList.add("hidden");
+    if (document.activeElement && document.activeElement.closest(".fig-box")) {
+      document.activeElement.blur();
+    }
+  }
+  $("#closeLightboxModal").addEventListener("click", closeLightbox);
+  $("#doneLightboxBtn").addEventListener("click", closeLightbox);
+  $("#lightboxModal").addEventListener("click", (e) => { if (e.target.id === "lightboxModal") closeLightbox(); });
+
+  $("#mainStage").addEventListener("click", (e) => {
+    const box = e.target.closest(".fig-box[data-fig]");
+    if (!box) return;
+    e.stopPropagation();
+    openLightbox(box.dataset.fig);
+  });
+  $("#mainStage").addEventListener("keydown", (e) => {
+    const box = e.target.closest(".fig-box[data-fig]");
+    if (!box) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      e.stopPropagation();
+      openLightbox(box.dataset.fig);
+    }
+  });
+
   function closeVideoModal() {
     $("#videoModal").classList.add("hidden");
     const v = $("#guideVideoPlayer");
@@ -1340,7 +1629,13 @@ window.GEO_DATA = {
   });
 
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!$("#lightboxModal").classList.contains("hidden")) { closeLightbox(); return; }
+      if (!$("#videoModal").classList.contains("hidden")) { closeVideoModal(); return; }
+      if (!$("#progressModal").classList.contains("hidden")) { $("#progressModal").classList.add("hidden"); return; }
+    }
     if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+    if (!$("#lightboxModal").classList.contains("hidden") || !$("#videoModal").classList.contains("hidden") || !$("#progressModal").classList.contains("hidden")) return;
     if (state.mode !== "flashcards") return;
     if (e.code === "Space") { e.preventDefault(); const c = $("#fcCard"); if (c) c.click(); }
     else if (e.code === "ArrowRight") { const n = $("#fcNext"); if (n) n.click(); }
