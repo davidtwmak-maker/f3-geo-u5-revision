@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-label="Earthquake-Proof Building Designs — 3 Core Protective Principles">
+  <defs>
+    <marker id="arrShear" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arrDamp" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/></marker>
+  </defs>
+  <rect width="840" height="340" fill="#ffffff" rx="12"/>
+  <text x="24" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="15.5" font-weight="800" fill="#14223b">Earthquake-Proof Building Designs — 3 Core Protective Principles</text>
+  <text x="24" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11.5" fill="#475569">Reference synthesis diagram: compare frame flexibility, vibration damping, and base isolation</text>
+
+  <!-- PANEL A: Steel Cross-Bracing -->
+  <rect x="24" y="64" width="248" height="258" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+  <rect x="24" y="64" width="248" height="34" rx="12" fill="#0f766e"/>
+  <rect x="24" y="84" width="248" height="14" fill="#0f766e"/>
+  <text x="148" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="800" fill="#ffffff">1. SEISMIC RESISTANCE</text>
+
+  <!-- Ground -->
+  <rect x="52" y="254" width="192" height="12" rx="3" fill="#94a3b8"/>
+  <!-- Building Frame with slight flex + X braces -->
+  <g stroke="#1e3a8a" stroke-width="4" fill="none">
+    <rect x="86" y="122" width="124" height="132"/>
+    <line x1="86" y1="166" x2="210" y2="166"/>
+    <line x1="86" y1="210" x2="210" y2="210"/>
+    <line x1="148" y1="122" x2="148" y2="254"/>
+  </g>
+  <!-- Diagonal X-bracing highlighted in amber/orange -->
+  <g stroke="#d97706" stroke-width="3">
+    <line x1="88" y1="124" x2="146" y2="164"/><line x1="146" y1="124" x2="88" y2="164"/>
+    <line x1="150" y1="168" x2="208" y2="208"/><line x1="208" y1="168" x2="150" y2="208"/>
+    <line x1="88" y1="212" x2="146" y2="252"/><line x1="146" y1="212" x2="88" y2="252"/>
+  </g>
+  <line x1="48" y1="148" x2="78" y2="148" stroke="#dc2626" stroke-width="3" marker-end="url(#arrShear)"/>
+  <line x1="248" y1="194" x2="218" y2="194" stroke="#dc2626" stroke-width="3" marker-end="url(#arrShear)"/>
+  <text x="148" y="286" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Frame bends rather than snapping</text>
+  <text x="148" y="305" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10.5" fill="#475569">Strong flexible frame holds together</text>
+
+  <!-- PANEL B: Internal Dampers -->
+  <rect x="296" y="64" width="248" height="258" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+  <rect x="296" y="64" width="248" height="34" rx="12" fill="#1d4ed8"/>
+  <rect x="296" y="84" width="248" height="14" fill="#1d4ed8"/>
+  <text x="420" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="800" fill="#ffffff">2. SEISMIC DAMPING</text>
+
+  <rect x="324" y="254" width="192" height="12" rx="3" fill="#94a3b8"/>
+  <g stroke="#334155" stroke-width="3.5" fill="none">
+    <rect x="358" y="122" width="124" height="132"/>
+    <line x1="358" y1="166" x2="482" y2="166"/>
+    <line x1="358" y1="210" x2="482" y2="210"/>
+  </g>
+  <!-- Viscous damper piston cylinders inside bays -->
+  <g>
+    <line x1="364" y1="162" x2="476" y2="128" stroke="#0284c7" stroke-width="4"/>
+    <rect x="404" y="138" width="32" height="14" rx="3" transform="rotate(-17 420 145)" fill="#0369a1" stroke="#fff" stroke-width="1.2"/>
+    <line x1="364" y1="206" x2="476" y2="172" stroke="#0284c7" stroke-width="4"/>
+    <rect x="404" y="182" width="32" height="14" rx="3" transform="rotate(-17 420 189)" fill="#0369a1" stroke="#fff" stroke-width="1.2"/>
+    <!-- Sway waves shrinking -->
+    <path d="M 326 150 Q 332 138 338 150 T 350 150" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+    <path d="M 490 150 Q 494 146 498 150 T 506 150" fill="none" stroke="#15803d" stroke-width="2"/>
+  </g>
+  <text x="420" y="286" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Absorbs vibration → less sway</text>
+  <text x="420" y="305" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10.5" fill="#475569">Converts shaking into harmless heat</text>
+
+  <!-- PANEL C: Rubber Base Isolators -->
+  <rect x="568" y="64" width="248" height="258" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+  <rect x="568" y="64" width="248" height="34" rx="12" fill="#7c3aed"/>
+  <rect x="568" y="84" width="248" height="14" fill="#7c3aed"/>
+  <text x="692" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="800" fill="#ffffff">3. SEISMIC ISOLATION</text>
+
+  <!-- Steady building sitting ABOVE isolator bearings -->
+  <g stroke="#334155" stroke-width="3.5" fill="#e2e8f0">
+    <rect x="630" y="116" width="124" height="106"/>
+    <line x1="630" y1="152" x2="754" y2="152"/>
+    <line x1="630" y1="188" x2="754" y2="188"/>
+    <line x1="692" y1="116" x2="692" y2="222"/>
+  </g>
+  <!-- Rubber + steel base isolators -->
+  <g>
+    <rect x="640" y="224" width="26" height="22" rx="4" fill="#1e293b" stroke="#7c3aed" stroke-width="2"/>
+    <line x1="642" y1="231" x2="664" y2="231" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="642" y1="239" x2="664" y2="239" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="718" y="224" width="26" height="22" rx="4" fill="#1e293b" stroke="#7c3aed" stroke-width="2"/>
+    <line x1="720" y1="231" x2="742" y2="231" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="720" y1="239" x2="742" y2="239" stroke="#cbd5e1" stroke-width="2"/>
+  </g>
+  <!-- Shifting ground slab with opposing arrows -->
+  <rect x="598" y="248" width="188" height="16" rx="4" fill="#94a3b8"/>
+  <line x1="628" y1="256" x2="604" y2="256" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrShear)"/>
+  <line x1="756" y1="256" x2="780" y2="256" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrShear)"/>
+  <text x="692" y="286" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Ground slides beneath steady frame</text>
+  <text x="692" y="305" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10.5" fill="#475569">Upper hospital stays upright &amp; steady</text>
+</svg>

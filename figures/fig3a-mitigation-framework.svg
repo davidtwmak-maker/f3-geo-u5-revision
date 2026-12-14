@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-label="Figure 3a: Earthquake Mitigation Stages and LDC Constraints">
+  <defs>
+    <marker id="arr3a" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="840" height="340" fill="#ffffff" rx="12"/>
+  <text x="24" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="16" font-weight="800" fill="#14223b">Figure 3a — Three Stages of Earthquake Mitigation &amp; Evaluation Framework</text>
+  <text x="24" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11.5" fill="#475569">No single measure is enough — combine preventive, protective &amp; remedial measures</text>
+
+  <!-- Card 1 Preventive -->
+  <rect x="24" y="64" width="246" height="170" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="24" y="64" width="246" height="34" rx="12" fill="#1d4ed8"/>
+  <rect x="24" y="84" width="246" height="14" fill="#1d4ed8"/>
+  <text x="147" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="13" font-weight="800" fill="#ffffff">1. PREVENTIVE (Before Quake)</text>
+  <text x="38" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">&#8226; Land-use zoning</text>
+  <text x="48" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11" fill="#334155">Avoid faults &amp; liquefaction zones</text>
+  <text x="38" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">&#8226; Strict building codes</text>
+  <text x="38" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">&#8226; Seismographs &amp; GPS monitoring</text>
+  <text x="38" y="197" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">&#8226; Regular drills &amp; education</text>
+  <text x="147" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c">Limit: Cannot predict or stop quakes</text>
+
+  <line x1="274" y1="149" x2="292" y2="149" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr3a)"/>
+
+  <!-- Card 2 Protective -->
+  <rect x="297" y="64" width="246" height="170" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+  <rect x="297" y="64" width="246" height="34" rx="12" fill="#0f766e"/>
+  <rect x="297" y="84" width="246" height="14" fill="#0f766e"/>
+  <text x="420" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="13" font-weight="800" fill="#ffffff">2. PROTECTIVE (During Quake)</text>
+  <text x="311" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#134e4a">&#8226; Earthquake-proof design:</text>
+  <text x="321" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11" fill="#334155">Steel frames, dampers, base isolators</text>
+  <text x="311" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#134e4a">&#8226; Retrofitting old buildings</text>
+  <text x="311" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#134e4a">&#8226; Clear evacuation routes</text>
+  <text x="321" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11" fill="#334155">Signed roads to open parks</text>
+  <text x="420" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c">Limit: High cost + suddenness</text>
+
+  <line x1="547" y1="149" x2="565" y2="149" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr3a)"/>
+
+  <!-- Card 3 Remedial -->
+  <rect x="570" y="64" width="246" height="170" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <rect x="570" y="64" width="246" height="34" rx="12" fill="#b45309"/>
+  <rect x="570" y="84" width="246" height="14" fill="#b45309"/>
+  <text x="693" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="13" font-weight="800" fill="#ffffff">3. REMEDIAL (After Quake)</text>
+  <text x="584" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#78350f">&#8226; Search &amp; rescue teams</text>
+  <text x="594" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11" fill="#334155">Thermal cameras, lifting gear, dogs</text>
+  <text x="584" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#78350f">&#8226; Emergency relief &amp; shelters</text>
+  <text x="584" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#78350f">&#8226; Foreign aid &amp; insurance</text>
+  <text x="594" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11" fill="#334155">Rebuilding funds (slow recovery in LDCs)</text>
+  <text x="693" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c">Limit: Blocked roads delay rescue</text>
+
+  <!-- Evaluation Footer Box -->
+  <rect x="24" y="250" width="792" height="72" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="40" y="273" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="12.5" font-weight="800" fill="#991b1b">LDC EVALUATION CONSTRAINTS (e.g. Place Y · Ecuador, GDP/capita US$6,248):</text>
+  <text x="40" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11.5" fill="#334155">1. Lack of capital &amp; engineers to retrofit all ~7,000+ weak buildings &#160;|&#160; 2. Weak enforcement of building codes</text>
+  <text x="40" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11.5" fill="#334155">3. Earthquakes strike suddenly (seconds of warning) → must pair buildings with warning, drills, evacuation routes &amp; foreign aid</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-label="Figure 0: Oceanic vs Continental Subduction and Earthquake Focus vs Epicentre">
+  <defs>
+    <marker id="arr0" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1e293b"/></marker>
+    <marker id="arrMag" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#dc2626"/></marker>
+  </defs>
+  <rect width="840" height="340" fill="#ffffff" rx="12"/>
+  <text x="24" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="15.5" font-weight="800" fill="#14223b">Plate Boundaries (Convergent Subduction) &amp; Focus vs. Epicentre</text>
+
+  <!-- LEFT PANEL: Ocean-Continent Subduction -->
+  <rect x="24" y="42" width="388" height="282" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="218" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="13" font-weight="800" fill="#991b1b">A. Oceanic vs. Continental Crust (Convergent)</text>
+
+  <!-- Ocean water -->
+  <path d="M 38 112 L 198 112 L 178 134 L 38 134 Z" fill="#bae6fd"/>
+  <!-- Asthenosphere / Mantle -->
+  <rect x="38" y="160" width="360" height="106" rx="6" fill="#fed7aa"/>
+  <text x="126" y="232" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#9a3412">Mantle (convection currents)</text>
+
+  <!-- Subducting Oceanic Crust (thin, dense) -->
+  <path d="M 38 134 L 180 134 L 280 245 L 266 258 L 168 150 L 38 150 Z" fill="#334155"/>
+  <text x="98" y="128" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">Oceanic Crust</text>
+  <text x="98" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#f8fafc">Thin (5–10 km) · DENSER</text>
+
+  <!-- Continental Crust (thick, less dense) -->
+  <path d="M 180 134 L 222 104 L 284 94 L 398 94 L 398 168 L 210 168 Z" fill="#d6d3c4" stroke="#78716c" stroke-width="1.2"/>
+  <text x="308" y="124" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11" font-weight="800" fill="#1e293b">Continental Crust</text>
+  <text x="308" y="140" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="9.5" fill="#475569">Thick (30–70 km) · Less dense</text>
+
+  <!-- Opposing plate arrows + subducting arrow -->
+  <line x1="70" y1="100" x2="124" y2="100" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arr0)"/>
+  <line x1="364" y1="84" x2="310" y2="84" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arr0)"/>
+  <line x1="196" y1="168" x2="246" y2="220" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrMag)"/>
+  <text x="170.0" y="178.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10.5" font-weight="800" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" fill="#b91c1c" >Subducts!</text>
+
+  <!-- Mini Divergent & Transform strip -->
+  <rect x="38" y="276" width="174" height="38" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="125" y="292" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10.5" font-weight="800" fill="#1e3a8a">Divergent: ← | → Tension</text>
+  <text x="125" y="306" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="9.5" fill="#334155">e.g. Mid-Atlantic Ridge</text>
+
+  <rect x="224" y="276" width="174" height="38" rx="7" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="311" y="292" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10.5" font-weight="800" fill="#92400e">Transform: ↑ | ↓ Slide Past</text>
+  <text x="311" y="306" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="9.5" fill="#334155">e.g. San Simeon / California</text>
+
+  <!-- RIGHT PANEL: Focus vs Epicentre -->
+  <rect x="428" y="42" width="388" height="282" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="622" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="13" font-weight="800" fill="#1d4ed8">B. Focus, Epicentre &amp; Seismic Waves</text>
+
+  <!-- Earth cross section block -->
+  <rect x="444" y="138" width="356" height="130" rx="6" fill="#e7e2d3" stroke="#94a3b8"/>
+  <rect x="444" y="132" width="356" height="10" fill="#86efac" stroke="#16a34a" stroke-width="1"/>
+  <!-- Fault line -->
+  <line x1="654" y1="126" x2="544" y2="268" stroke="#991b1b" stroke-width="3" stroke-dasharray="6,4"/>
+  <!-- Focus & Waves -->
+  <circle cx="585" cy="215" r="24" fill="none" stroke="#dc2626" stroke-width="1.4" opacity="0.8"/>
+  <circle cx="585" cy="215" r="44" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.65"/>
+  <circle cx="585" cy="215" r="66" fill="none" stroke="#ef4444" stroke-width="1" stroke-dasharray="3,4" opacity="0.5"/>
+  <polygon points="585.0,206.0 587.4,211.8 593.6,212.2 588.8,216.2 590.3,222.3 585.0,219.0 579.7,222.3 581.2,216.2 576.4,212.2 582.6,211.8" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+
+  <!-- Vertical dashed line up to Epicentre -->
+  <line x1="585" y1="132" x2="585" y2="204" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3,3"/>
+  <polygon points="585,120 577,133 593,133" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Labels -->
+  <rect x="462" y="84" width="234" height="36" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="579" y="100" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a">EPICENTRE (Earth's surface)</text>
+  <text x="579" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10" fill="#1d4ed8">Directly above focus → strongest shaking</text>
+
+  <text x="704.0" y="210.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="11" font-weight="800" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" fill="#991b1b" >FOCUS (underground)</text>
+  <text x="704.0" y="225.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" fill="#7f1d1d" >Rock breaks &amp; seismic</text>
+  <text x="704.0" y="238.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" fill="#7f1d1d" >waves are released here</text>
+
+  <rect x="444" y="278" width="356" height="36" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="622" y="294" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10.5" font-weight="800" fill="#991b1b">Shallow Focus (&lt;70 km) = MORE Destructive</text>
+  <text x="622" y="308" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Noto Sans', Arial, sans-serif" font-size="10" fill="#334155">Seismic waves travel shorter distance → less energy lost before surface</text>
+</svg>
