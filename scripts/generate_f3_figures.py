@@ -930,6 +930,655 @@ def build_fig0a() -> str:
 </svg>"""
 
 
+# ------------------------------------------------------------------
+# 9. Figure 4a — Mount Agung & East Bali Coast (LDC) Topographic Map
+# ------------------------------------------------------------------
+DEM_Z = 11
+DEM_TILE_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+
+
+def _load_bali_dem():
+    from PIL import Image
+
+    dem_dir = CACHE_DIR / "dem"
+    dem_dir.mkdir(parents=True, exist_ok=True)
+    tiles = {}
+    for x in range(1680, 1683):
+        for y in range(1070, 1073):
+            fp = dem_dir / f"z{DEM_Z}_{x}_{y}.png"
+            if not fp.exists() or fp.stat().st_size < 100:
+                ensure_file(DEM_TILE_URL.format(z=DEM_Z, x=x, y=y), fp)
+            tiles[(x, y)] = Image.open(fp).convert("RGB")
+
+    def elev_at(lat, lon):
+        n = 2 ** DEM_Z
+        fx = (lon + 180.0) / 360.0 * n
+        fy = (1.0 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2.0 * n
+        tx, ty = int(fx), int(fy)
+        px = max(0, min(255, int((fx - tx) * 256)))
+        py = max(0, min(255, int((fy - ty) * 256)))
+        r, g, b = tiles[(tx, ty)].getpixel((px, py))
+        return (r * 256.0 + g + b / 256.0) - 32768.0
+
+    return elev_at
+
+
+def _marching_segments(grid, level):
+    """Extract oriented iso-contour segments (x, y in grid indices) via Marching Squares."""
+    ny = len(grid)
+    nx = len(grid[0])
+    segs = []
+
+    def interp(v1, v2):
+        dv = v2 - v1
+        if abs(dv) < 1e-9:
+            return 0.5
+        t = (level - v1) / dv
+        return max(0.02, min(0.98, t))
+
+    for iy in range(ny - 1):
+        row0 = grid[iy]
+        row1 = grid[iy + 1]
+        for ix in range(nx - 1):
+            # Corners: v00=TL(ix,iy), v10=TR(ix+1,iy), v11=BR(ix+1,iy+1), v01=BL(ix,iy+1)
+            v00 = row0[ix]
+            v10 = row0[ix + 1]
+            v11 = row1[ix + 1]
+            v01 = row1[ix]
+            b0 = 1 if v00 >= level else 0
+            b1 = 2 if v10 >= level else 0
+            b2 = 4 if v11 >= level else 0
+            b3 = 8 if v01 >= level else 0
+            code = b0 | b1 | b2 | b3
+            if code == 0 or code == 15:
+                continue
+
+            # Edge points: 0=Top(00-10), 1=Right(10-11), 2=Bottom(01-11), 3=Left(00-01)
+            def e_pt(edge):
+                if edge == 0:
+                    return (ix + interp(v00, v10), float(iy))
+                if edge == 1:
+                    return (float(ix + 1), iy + interp(v10, v11))
+                if edge == 2:
+                    return (ix + interp(v01, v11), float(iy + 1))
+                return (float(ix), iy + interp(v00, v01))
+
+            pairs = []
+            if code in (1, 14):
+                pairs = [(3, 0)]
+            elif code in (2, 13):
+                pairs = [(0, 1)]
+            elif code in (4, 11):
+                pairs = [(1, 2)]
+            elif code in (8, 7):
+                pairs = [(2, 3)]
+            elif code in (3, 12):
+                pairs = [(3, 1)]
+            elif code in (6, 9):
+                pairs = [(0, 2)]
+            elif code == 5:
+                center = 0.25 * (v00 + v10 + v11 + v01)
+                pairs = [(3, 0), (1, 2)] if center >= level else [(0, 1), (2, 3)]
+            elif code == 10:
+                center = 0.25 * (v00 + v10 + v11 + v01)
+                pairs = [(0, 1), (2, 3)] if center >= level else [(3, 0), (1, 2)]
+
+            for ea, eb in pairs:
+                segs.append((e_pt(ea), e_pt(eb)))
+    return segs
+
+
+def _stitch_polylines(segs):
+    """Chain unordered Marching Squares segments into continuous polylines."""
+    def q(pt):
+        return (round(pt[0], 3), round(pt[1], 3))
+
+    adj = {}
+    edges = []
+    for idx, (a, b) in enumerate(segs):
+        qa, qb = q(a), q(b)
+        if qa == qb:
+            continue
+        edges.append((qa, qb))
+        ei = len(edges) - 1
+        adj.setdefault(qa, []).append((ei, qb))
+        adj.setdefault(qb, []).append((ei, qa))
+
+    used = [False] * len(edges)
+    lines = []
+
+    # First trace open chains starting from degree-1 endpoints
+    for start_pt, nbrs in list(adj.items()):
+        active = [x for x in nbrs if not used[x[0]]]
+        if len(active) != 1:
+            continue
+        chain = [start_pt]
+        cur = start_pt
+        while True:
+            nxt = None
+            for ei, nb in adj.get(cur, ()):
+                if not used[ei]:
+                    nxt = (ei, nb)
+                    break
+            if nxt is None:
+                break
+            used[nxt[0]] = True
+            cur = nxt[1]
+            chain.append(cur)
+        if len(chain) >= 2:
+            lines.append(chain)
+
+    # Trace remaining closed rings
+    for ei, (qa, qb) in enumerate(edges):
+        if used[ei]:
+            continue
+        used[ei] = True
+        chain = [qa, qb]
+        cur = qb
+        while cur != qa:
+            nxt = None
+            for nei, nb in adj.get(cur, ()):
+                if not used[nei]:
+                    nxt = (nei, nb)
+                    break
+            if nxt is None:
+                break
+            used[nxt[0]] = True
+            cur = nxt[1]
+            chain.append(cur)
+        if len(chain) >= 3:
+            lines.append(chain)
+
+    return lines
+
+
+def _grid_lines_to_svg(lines, proj, lon0, dlon, lat1, dlat, offset=0.0, close=False, step=1):
+    paths = []
+    for pts in lines:
+        if close and len(pts) < 4:
+            continue
+        sampled = pts[::step]
+        if pts[-1] != sampled[-1]:
+            sampled.append(pts[-1])
+        cmds = []
+        for idx, (gx, gy) in enumerate(sampled):
+            lon = lon0 + (gx - offset) * dlon
+            lat = lat1 - (gy - offset) * dlat
+            px, py = proj(lon, lat)
+            cmds.append(f"{'M' if idx == 0 else 'L'} {px:.1f} {py:.1f}")
+        if close:
+            cmds.append("Z")
+        paths.append(" ".join(cmds))
+    return " ".join(paths)
+
+
+def build_fig4a() -> str:
+    W, H = 840, 620
+    lon0, lon1 = 115.35, 115.75
+    lat0, lat1 = -8.55, -8.21
+    proj, (ox, oy, ox2, oy2), _ = project_box(lon0, lon1, lat0, lat1, 64, 52, 742, 504)
+
+    elev_at = _load_bali_dem()
+    nx, ny = 148, 130
+    dlon = (lon1 - lon0) / (nx - 1)
+    dlat = (lat1 - lat0) / (ny - 1)
+
+    raw_grid = []
+    for iy in range(ny):
+        lat = lat1 - iy * dlat
+        row = []
+        for ix in range(nx):
+            lon = lon0 + ix * dlon
+            row.append(elev_at(lat, lon))
+        raw_grid.append(row)
+
+    # Smooth land interior gently to remove 1-px DEM noise on contours
+    smooth = [r[:] for r in raw_grid]
+    for iy in range(1, ny - 1):
+        for ix in range(1, nx - 1):
+            if raw_grid[iy][ix] > 15.0:
+                smooth[iy][ix] = (
+                    4.0 * raw_grid[iy][ix]
+                    + raw_grid[iy - 1][ix] + raw_grid[iy + 1][ix]
+                    + raw_grid[iy][ix - 1] + raw_grid[iy][ix + 1]
+                ) / 8.0
+
+    # Padded grids for closed land / hypsometric polygons
+    def make_padded(src):
+        pad = [[-120.0] * (nx + 2) for _ in range(ny + 2)]
+        for iy in range(ny):
+            for ix in range(nx):
+                pad[iy + 1][ix + 1] = src[iy][ix]
+        return pad
+
+    pad_raw = make_padded(raw_grid)
+    pad_sm = make_padded(smooth)
+    land_d = _grid_lines_to_svg(_stitch_polylines(_marching_segments(pad_raw, 0.5)), proj, lon0, dlon, lat1, dlat, offset=1.0, close=True, step=1)
+    band1000_d = _grid_lines_to_svg(_stitch_polylines(_marching_segments(pad_sm, 1000.0)), proj, lon0, dlon, lat1, dlat, offset=1.0, close=True, step=1)
+    band2000_d = _grid_lines_to_svg(_stitch_polylines(_marching_segments(pad_sm, 2000.0)), proj, lon0, dlon, lat1, dlat, offset=1.0, close=True, step=1)
+
+    minor_levels = [200, 400, 600, 800, 1200, 1400, 1600, 1800, 2200, 2400, 2600, 2800]
+    major_levels = [1000, 2000]
+    minor_paths = []
+    for lv in minor_levels:
+        d = _grid_lines_to_svg(_stitch_polylines(_marching_segments(smooth, float(lv))), proj, lon0, dlon, lat1, dlat, step=2)
+        if d:
+            minor_paths.append(d)
+    major_paths = []
+    for lv in major_levels:
+        d = _grid_lines_to_svg(_stitch_polylines(_marching_segments(smooth, float(lv))), proj, lon0, dlon, lat1, dlat, step=2)
+        if d:
+            major_paths.append(d)
+
+    # Radial rivers from Mount Agung upper cone (including channels near Selat/E, Manggis/C, and N/E flanks)
+    river_seeds = [
+        (-8.365, 115.485), (-8.382, 115.478), (-8.395, 115.468),
+        (-8.388, 115.498), (-8.386, 115.515), (-8.374, 115.534),
+        (-8.352, 115.545), (-8.332, 115.546), (-8.308, 115.536),
+        (-8.292, 115.514), (-8.296, 115.486), (-8.318, 115.465),
+    ]
+    river_paths = []
+    for slat, slon in river_seeds:
+        ix = max(1, min(nx - 2, round((slon - lon0) / dlon)))
+        iy = max(1, min(ny - 2, round((lat1 - slat) / dlat)))
+        pts = [(ix, iy)]
+        seen = {(ix, iy)}
+        cur_e = smooth[iy][ix]
+        for _ in range(120):
+            best = None
+            best_score = 0.0
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    if dx == 0 and dy == 0:
+                        continue
+                    nx_i, ny_i = ix + dx, iy + dy
+                    if nx_i <= 0 or nx_i >= nx - 1 or ny_i <= 0 or ny_i >= ny - 1:
+                        continue
+                    if (nx_i, ny_i) in seen:
+                        continue
+                    drop = (cur_e - smooth[ny_i][nx_i]) / math.hypot(dx, dy)
+                    if drop > best_score:
+                        best_score = drop
+                        best = (nx_i, ny_i)
+            if best is None or best_score < 0.8:
+                break
+            ix, iy = best
+            pts.append((ix, iy))
+            seen.add((ix, iy))
+            cur_e = smooth[iy][ix]
+            if cur_e <= 1.0:
+                break
+        if len(pts) >= 6:
+            cmds = []
+            for k, (gx, gy) in enumerate(pts):
+                px, py = proj(lon0 + gx * dlon, lat1 - gy * dlat)
+                cmds.append(f"{'M' if k == 0 else 'L'} {px:.1f} {py:.1f}")
+            river_paths.append(" ".join(cmds))
+
+    # Graticule every 0.1 deg lon and 0.08 deg lat
+    grat = []
+    for lon_x in (115.40, 115.50, 115.60, 115.70):
+        px, _ = proj(lon_x, lat0)
+        grat.append(f'<line x1="{px:.1f}" y1="{oy:.1f}" x2="{px:.1f}" y2="{oy2:.1f}" stroke="#94a3b8" stroke-width="0.65" stroke-dasharray="3,4" opacity="0.65"/>')
+        grat.append(f'<text x="{px:.1f}" y="{oy2 + 15:.1f}" text-anchor="middle" font-family="{escape(FONT)}" font-size="10.5" fill="#475569">{lon_x:.2f}°E</text>')
+    for lat_y in (-8.50, -8.40, -8.30):
+        _, py = proj(lon0, lat_y)
+        grat.append(f'<line x1="{ox:.1f}" y1="{py:.1f}" x2="{ox2:.1f}" y2="{py:.1f}" stroke="#94a3b8" stroke-width="0.65" stroke-dasharray="3,4" opacity="0.65"/>')
+        grat.append(f'<text x="{ox - 7:.1f}" y="{py + 3.5:.1f}" text-anchor="end" font-family="{escape(FONT)}" font-size="10.5" fill="#475569">{abs(lat_y):.2f}°S</text>')
+
+    # Cross-section P-Q across Mount Agung summit (lat=-8.340, lon 115.420 -> 115.635)
+    p_x, p_y = proj(115.420, -8.340)
+    q_x, q_y = proj(115.635, -8.340)
+    sum_x, sum_y = proj(115.498, -8.340)
+
+    # Exact E-flank crossings along P-Q at 600 m (115.568E) and 2600 m (115.517E)
+    def find_lon_cross(target):
+        for i in range(600):
+            lon_c = 115.635 - i * (115.635 - 115.498) / 600.0
+            if elev_at(-8.340, lon_c) >= target:
+                return lon_c
+        return None
+
+    lon_600 = find_lon_cross(600.0) or 115.568
+    lon_2600 = find_lon_cross(2600.0) or 115.516
+    c600_x, c600_y = proj(lon_600, -8.340)
+    c2600_x, c2600_y = proj(lon_2600, -8.340)
+
+    # Candidate towns A-E (strictly neutral facts-only symbols & labels)
+    towns = [
+        ("A", "Padangbai (6 m)", -8.532, 115.507, -12, 4, "end"),
+        ("B", "Candidasa (14 m)", -8.508, 115.567, -12, -10, "end"),
+        ("C", "Manggis (37 m)", -8.485, 115.525, -14, -10, "end"),
+        ("D", "Amlapura (92 m)", -8.447, 115.612, 14, -8, "start"),
+        ("E", "Selat (523 m)", -8.436, 115.474, -14, 14, "end"),
+    ]
+    town_svg = []
+    for code, lbl, tlat, tlon, dx, dy, anc in towns:
+        tx, ty = proj(tlon, tlat)
+        town_svg.append(
+            f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>'
+            f'<text x="{tx:.1f}" y="{ty + 3.8:.1f}" text-anchor="middle" font-family="{escape(FONT)}" font-size="10.5" font-weight="800" fill="#0f172a">{code}</text>'
+            + halo_text(tx + dx, ty + dy, f"{code} · {lbl}", size=10.8, weight="800", fill="#0f172a", anchor=anc, halo_w=4.5)
+        )
+
+    # Scale bar 0 — 5 — 10 km at 8.38S (~0.0908 deg lon = 10 km)
+    sb_x1, sb_y = proj(115.62, -8.255)
+    sb_xmid, _ = proj(115.62 + 0.0454, -8.255)
+    sb_x2, _ = proj(115.62 + 0.0908, -8.255)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Figure 4a: Topographic map of Mount Agung and East Bali Coast, Indonesia">
+  <defs>
+    <clipPath id="mapClip4a"><rect x="{ox:.1f}" y="{oy:.1f}" width="{ox2-ox:.1f}" height="{oy2-oy:.1f}"/></clipPath>
+    <linearGradient id="ocean4a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dfeffc"/><stop offset="100%" stop-color="#c3dff6"/></linearGradient>
+  </defs>
+  <rect width="{W}" height="{H}" fill="#ffffff" rx="12"/>
+  <text x="{ox:.1f}" y="26" font-family="{escape(FONT)}" font-size="16" font-weight="800" fill="#14223b">Figure 4a — Mount Agung Volcano &amp; East Bali Coast, Indonesia (LDC)</text>
+  <text x="{ox:.1f}" y="42" font-family="{escape(FONT)}" font-size="11.5" fill="#475569">Contours: 200 m vertical interval (bold every 1 000 m) · Candidate towns A–E with spot heights (m)</text>
+
+  <rect x="{ox:.1f}" y="{oy:.1f}" width="{ox2-ox:.1f}" height="{oy2-oy:.1f}" fill="url(#ocean4a)"/>
+  <g clip-path="url(#mapClip4a)">
+    <path d="{land_d}" fill="#efe9d8" stroke="none"/>
+    <path d="{band1000_d}" fill="#e4d6b7" stroke="none"/>
+    <path d="{band2000_d}" fill="#d6be92" stroke="none"/>
+    <path d="{' '.join(minor_paths)}" fill="none" stroke="#9c744c" stroke-width="0.9" opacity="0.82"/>
+    <path d="{' '.join(major_paths)}" fill="none" stroke="#6b4423" stroke-width="1.65" opacity="0.95"/>
+    <path d="{' '.join(river_paths)}" fill="none" stroke="#2563eb" stroke-width="1.35" stroke-linecap="round" opacity="0.88"/>
+    <path d="{land_d}" fill="none" stroke="#1e3a5f" stroke-width="1.6"/>
+    {''.join(grat)}
+
+    <!-- Sea labels -->
+    {halo_text(*proj(115.69, -8.32), "LOMBOK STRAIT", size=11, weight="700", fill="#1d4ed8", halo="#dfeffc")}
+    {halo_text(*proj(115.548, -8.540), "BADUNG STRAIT", size=10.2, weight="700", fill="#1d4ed8", halo="#dfeffc")}
+
+    <!-- Cross-section line P-Q -->
+    <line x1="{p_x:.1f}" y1="{p_y:.1f}" x2="{q_x:.1f}" y2="{q_y:.1f}" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="8,5"/>
+    <circle cx="{p_x:.1f}" cy="{p_y:.1f}" r="4.8" fill="#0f172a" stroke="#ffffff" stroke-width="1.4"/>
+    <circle cx="{q_x:.1f}" cy="{q_y:.1f}" r="4.8" fill="#0f172a" stroke="#ffffff" stroke-width="1.4"/>
+    <rect x="{p_x - 24:.1f}" y="{p_y - 11:.1f}" width="20" height="20" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="{p_x - 14:.1f}" y="{p_y + 3:.1f}" text-anchor="middle" font-family="{escape(FONT)}" font-size="11.5" font-weight="800" fill="#0f172a">P</text>
+    <rect x="{q_x + 5:.1f}" y="{q_y - 11:.1f}" width="20" height="20" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="{q_x + 15:.1f}" y="{q_y + 3:.1f}" text-anchor="middle" font-family="{escape(FONT)}" font-size="11.5" font-weight="800" fill="#0f172a">Q</text>
+
+    <!-- Gradient reference contour marks along P-Q (east flank 2600 m & 600 m) -->
+    <circle cx="{c2600_x:.1f}" cy="{c2600_y:.1f}" r="3.2" fill="#991b1b" stroke="#ffffff" stroke-width="1"/>
+    {halo_text(c2600_x + 4, c2600_y + 13, "2 600 m", size=9.5, weight="800", fill="#991b1b", anchor="start")}
+    <circle cx="{c600_x:.1f}" cy="{c600_y:.1f}" r="3.2" fill="#991b1b" stroke="#ffffff" stroke-width="1"/>
+    {halo_text(c600_x + 4, c600_y - 8, "600 m", size=9.5, weight="800", fill="#991b1b", anchor="start")}
+
+    <!-- Index contour labels -->
+    {halo_text(*proj(115.535, -8.374), "1 000", size=9.5, weight="800", fill="#6b4423")}
+    {halo_text(*proj(115.498, -8.362), "2 000", size=9.5, weight="800", fill="#6b4423")}
+
+    <!-- Summit marker & label -->
+    <polygon points="{sum_x:.1f},{sum_y - 9:.1f} {sum_x - 8:.1f},{sum_y + 6:.1f} {sum_x + 8:.1f},{sum_y + 6:.1f}" fill="#b91c1c" stroke="#ffffff" stroke-width="1.6"/>
+    {halo_text(sum_x, sum_y - 16, "Mount Agung (3 031 m)", size=12, weight="800", fill="#991b1b", halo_w=5)}
+
+    <!-- Candidate towns A-E -->
+    {''.join(town_svg)}
+
+    <!-- North arrow & Scale bar (open NE Bali Sea / Lombok Strait) -->
+    {north_arrow(ox2 - 28, oy + 28)}
+    <g transform="translate({sb_x1:.1f},{sb_y:.1f})">
+      <rect x="-10" y="-18" width="{sb_x2 - sb_x1 + 36:.1f}" height="30" rx="6" fill="rgba(255,255,255,0.93)" stroke="#cbd5e1"/>
+      <rect x="0" y="0" width="{sb_xmid - sb_x1:.1f}" height="5" fill="#14223b"/>
+      <rect x="{sb_xmid - sb_x1:.1f}" y="0" width="{sb_x2 - sb_xmid:.1f}" height="5" fill="#ffffff" stroke="#14223b" stroke-width="1"/>
+      <text x="0" y="-4" text-anchor="middle" font-family="{escape(FONT)}" font-size="9.5" font-weight="700" fill="#14223b">0</text>
+      <text x="{sb_xmid - sb_x1:.1f}" y="-4" text-anchor="middle" font-family="{escape(FONT)}" font-size="9.5" font-weight="700" fill="#14223b">5</text>
+      <text x="{sb_x2 - sb_x1:.1f}" y="-4" text-anchor="middle" font-family="{escape(FONT)}" font-size="9.5" font-weight="700" fill="#14223b">10 km</text>
+    </g>
+
+    <!-- KEY box in SE open ocean -->
+    <g transform="translate({ox2 - 218:.1f},{oy2 - 122:.1f})">
+      <rect width="208" height="112" rx="9" fill="rgba(255,255,255,0.95)" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="11" y="17" font-family="{escape(FONT)}" font-size="11" font-weight="800" fill="#14223b">KEY</text>
+      <polygon points="22,25 16,35 28,35" fill="#b91c1c"/>
+      <text x="38" y="34" font-family="{escape(FONT)}" font-size="10.2" fill="#334155">Mount Agung summit (3 031 m)</text>
+      <line x1="12" y1="47" x2="32" y2="47" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="38" y="51" font-family="{escape(FONT)}" font-size="10.2" fill="#334155">Cross-section line P–Q</text>
+      <circle cx="22" cy="64" r="5.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <text x="38" y="68" font-family="{escape(FONT)}" font-size="10.2" fill="#334155">Town A–E (spot height m)</text>
+      <line x1="12" y1="81" x2="32" y2="81" stroke="#6b4423" stroke-width="1.7"/>
+      <text x="38" y="85" font-family="{escape(FONT)}" font-size="10.2" fill="#334155">Contours (200 m / bold 1 000 m)</text>
+      <line x1="12" y1="98" x2="32" y2="98" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="38" y="102" font-family="{escape(FONT)}" font-size="10.2" fill="#334155">Radial rivers</text>
+    </g>
+  </g>
+
+  <rect x="{ox:.1f}" y="{oy:.1f}" width="{ox2-ox:.1f}" height="{oy2-oy:.1f}" fill="none" stroke="#475569" stroke-width="1.6"/>
+  <text x="{ox2:.1f}" y="{H - 12}" text-anchor="end" font-family="{escape(FONT)}" font-size="10" fill="#64748b">Relief: SRTM / AWS Terrarium DEM · Summit: 3 031 m (BIG / Smithsonian GVP)</text>
+</svg>"""
+
+
+# ------------------------------------------------------------------
+# 10. Figure 4b — Tectonic Setting of Bali & Sunda Trench (Indonesia)
+# ------------------------------------------------------------------
+def build_fig4b(ne_c, pb) -> str:
+    W, H = 800, 520
+    lon0, lon1, lat0, lat1 = 105.0, 123.0, -13.0, -4.5
+    proj, (ox, oy, ox2, oy2), _ = project_box(lon0, lon1, lat0, lat1, 56, 54, 718, 412)
+
+    norm_p, _ = draw_polygons(ne_c, proj, lon0, lon1, lat0, lat1, step=1)
+    # Highlight Bali island polygon separately
+    bali_paths = []
+    for feat in ne_c["features"]:
+        if (feat["properties"].get("ADMIN") or "") != "Indonesia":
+            continue
+        geom = feat["geometry"]
+        polys = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
+        for poly in polys:
+            ring = poly[0]
+            lons = [p[0] for p in ring]; lats = [p[1] for p in ring]
+            if min(lons) > 114.2 and max(lons) < 115.85 and min(lats) > -9.0 and max(lats) < -7.9:
+                d = ring_to_svg(ring, proj, step=1)
+                if d:
+                    bali_paths.append(d + " Z")
+
+    # Draw only the Eurasian/Sunda/Timor vs Indo-Australian convergent margin
+    sub_svg = []
+    for feat in pb["features"]:
+        props = feat["properties"]
+        pa = props.get("PlateA", "")
+        pb_c = props.get("PlateB", "")
+        if not ({pa, pb_c} <= {"SU", "TI", "AU"} and "AU" in (pa, pb_c)):
+            continue
+        geom = feat["geometry"]
+        lines = [geom["coordinates"]] if geom["type"] == "LineString" else geom["coordinates"]
+        for line in lines:
+            if not bbox_overlaps(line, lon0, lon1, lat0, lat1):
+                continue
+            d = ring_to_svg(line, proj, step=1)
+            if not d:
+                continue
+            sub_svg.append(f'<path d="{d}" fill="none" stroke="#b91c1c" stroke-width="3.2"/>')
+            pts = [proj(lon, lat) for lon, lat in line]
+            acc = 18.0
+            for idx_p in range(len(pts) - 1):
+                x1, y1 = pts[idx_p]
+                x2, y2 = pts[idx_p + 1]
+                seg = math.hypot(x2 - x1, y2 - y1)
+                if seg < 1e-3:
+                    continue
+                ux, uy = (x2 - x1) / seg, (y2 - y1) / seg
+                nx_t, ny_t = uy, -ux  # point N/NNE toward overriding Eurasian plate
+                d_pos = acc
+                while d_pos <= seg:
+                    cx, cy = x1 + ux * d_pos, y1 + uy * d_pos
+                    b1x, b1y = cx - ux * 4.5, cy - uy * 4.5
+                    b2x, b2y = cx + ux * 4.5, cy + uy * 4.5
+                    tx_t, ty_t = cx + nx_t * 8.5, cy + ny_t * 8.5
+                    sub_svg.append(f'<polygon points="{b1x:.1f},{b1y:.1f} {b2x:.1f},{b2y:.1f} {tx_t:.1f},{ty_t:.1f}" fill="#b91c1c"/>')
+                    d_pos += 32.0
+                acc = d_pos - seg
+
+    grat = []
+    for lon_x in range(106, 124, 4):
+        px, _ = proj(lon_x, lat0)
+        grat.append(f'<line x1="{px:.1f}" y1="{oy:.1f}" x2="{px:.1f}" y2="{oy2:.1f}" stroke="#94a3b8" stroke-width="0.65" stroke-dasharray="3,4" opacity="0.65"/>')
+        grat.append(f'<text x="{px:.1f}" y="{oy2 + 15:.1f}" text-anchor="middle" font-family="{escape(FONT)}" font-size="10.5" fill="#475569">{lon_x}°E</text>')
+    for lat_y in (-12, -10, -8, -6):
+        _, py = proj(lon0, lat_y)
+        grat.append(f'<line x1="{ox:.1f}" y1="{py:.1f}" x2="{ox2:.1f}" y2="{py:.1f}" stroke="#94a3b8" stroke-width="0.65" stroke-dasharray="3,4" opacity="0.65"/>')
+        grat.append(f'<text x="{ox - 7:.1f}" y="{py + 3.5:.1f}" text-anchor="end" font-family="{escape(FONT)}" font-size="10.5" fill="#475569">{abs(lat_y)}°S</text>')
+
+    # Indo-Australian plate NNE movement arrows
+    a1s, a1e = proj(110.2, -12.1), proj(111.3, -10.5)
+    a2s, a2e = proj(115.6, -12.4), proj(116.7, -10.8)
+
+    sx, sy = proj(115.50, -8.34)
+    # Scale bar ~500 km at 9S (~4.55 deg lon)
+    sb1, sby = proj(106.0, -12.35)
+    sb2, _ = proj(106.0 + 4.55, -12.35)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Figure 4b: Tectonic setting of Bali and the Sunda Trench, Indonesia">
+  <defs>
+    <clipPath id="mapClip4b"><rect x="{ox:.1f}" y="{oy:.1f}" width="{ox2-ox:.1f}" height="{oy2-oy:.1f}"/></clipPath>
+    <linearGradient id="ocean4b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e3f1fc"/><stop offset="100%" stop-color="#c9e2f8"/></linearGradient>
+    {arrow_def("arr4b", "#1e293b")}
+  </defs>
+  <rect width="{W}" height="{H}" fill="#ffffff" rx="12"/>
+  <text x="{ox:.1f}" y="27" font-family="{escape(FONT)}" font-size="16" font-weight="800" fill="#14223b">Figure 4b — Tectonic Setting of Mount Agung &amp; Bali (Indonesia · LDC)</text>
+  <text x="{ox:.1f}" y="43" font-family="{escape(FONT)}" font-size="11.5" fill="#475569">Indo-Australian Plate subducting northward under Eurasian Plate along the Sunda / Java Trench</text>
+
+  <rect x="{ox:.1f}" y="{oy:.1f}" width="{ox2-ox:.1f}" height="{oy2-oy:.1f}" fill="url(#ocean4b)"/>
+  <g clip-path="url(#mapClip4b)">
+    {''.join(grat)}
+    <path d="{' '.join(norm_p)}" fill="#ebe6d6" stroke="#8c7f64" stroke-width="0.9"/>
+    <path d="{' '.join(bali_paths)}" fill="#f5c26b" stroke="#9a3412" stroke-width="1.3"/>
+    {''.join(sub_svg)}
+
+    <!-- Plate movement arrows (NNE) -->
+    <line x1="{a1s[0]:.1f}" y1="{a1s[1]:.1f}" x2="{a1e[0]:.1f}" y2="{a1e[1]:.1f}" stroke="#1e293b" stroke-width="3" marker-end="url(#arr4b)"/>
+    <line x1="{a2s[0]:.1f}" y1="{a2s[1]:.1f}" x2="{a2e[0]:.1f}" y2="{a2e[1]:.1f}" stroke="#1e293b" stroke-width="3" marker-end="url(#arr4b)"/>
+
+    <!-- Labels -->
+    {halo_text(*proj(113.5, -5.7), "EURASIAN PLATE", size=14, weight="800", fill="#1e293b")}
+    {halo_text(*proj(110.2, -7.3), "Java", size=11, weight="700", fill="#574c35")}
+    {halo_text(*proj(114.6, -7.85), "Bali", size=10.5, weight="800", fill="#9a3412")}
+    {halo_text(*proj(116.4, -8.15), "Lombok", size=10, weight="600", fill="#574c35")}
+    {halo_text(*proj(118.2, -8.1), "Sumbawa", size=10, weight="600", fill="#574c35")}
+    {halo_text(*proj(108.1, -10.95), "Sunda / Java Trench", size=11.5, weight="800", fill="#991b1b")}
+    {halo_text(*proj(113.4, -12.0), "INDO-AUSTRALIAN PLATE", size=13, weight="800", fill="#1e293b")}
+    {halo_text(*proj(119.6, -11.9), "INDIAN OCEAN", size=10.5, weight="700", fill="#2563eb")}
+
+    <!-- Study area box + callout -->
+    <rect x="{sx - 8:.1f}" y="{sy - 8:.1f}" width="16" height="16" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+    <line x1="{sx + 8:.1f}" y1="{sy - 4:.1f}" x2="{sx + 48:.1f}" y2="{sy - 34:.1f}" stroke="#dc2626" stroke-width="2"/>
+    <rect x="{sx + 44:.1f}" y="{sy - 64:.1f}" width="188" height="40" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.7"/>
+    <text x="{sx + 138:.1f}" y="{sy - 47:.1f}" text-anchor="middle" font-family="{escape(FONT)}" font-size="11.5" font-weight="800" fill="#991b1b">Study Area: East Bali (Fig. 4a)</text>
+    <text x="{sx + 138:.1f}" y="{sy - 32:.1f}" text-anchor="middle" font-family="{escape(FONT)}" font-size="10" font-weight="600" fill="#b91c1c">Mount Agung (3 031 m) · Subduction</text>
+
+    {north_arrow(ox + 32, oy + 32)}
+
+    <!-- Scale bar -->
+    <g transform="translate({sb1:.1f},{sby:.1f})">
+      <rect x="-8" y="-16" width="{sb2 - sb1 + 28:.1f}" height="28" rx="6" fill="rgba(255,255,255,0.92)" stroke="#cbd5e1"/>
+      <line x1="0" y1="2" x2="{sb2 - sb1:.1f}" y2="2" stroke="#14223b" stroke-width="2.5"/>
+      <line x1="0" y1="-3" x2="0" y2="5" stroke="#14223b" stroke-width="2"/>
+      <line x1="{sb2 - sb1:.1f}" y1="-3" x2="{sb2 - sb1:.1f}" y2="5" stroke="#14223b" stroke-width="2"/>
+      <text x="{(sb2 - sb1)/2:.1f}" y="-4" text-anchor="middle" font-family="{escape(FONT)}" font-size="10.5" font-weight="700" fill="#14223b">0 — 500 km</text>
+    </g>
+
+    <!-- Legend -->
+    <g transform="translate({ox2 - 224:.1f},{oy2 - 86:.1f})">
+      <rect width="214" height="76" rx="9" fill="rgba(255,255,255,0.95)" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="11" y="17" font-family="{escape(FONT)}" font-size="11" font-weight="800" fill="#14223b">LEGEND</text>
+      <line x1="12" y1="32" x2="38" y2="32" stroke="#b91c1c" stroke-width="3"/>
+      <polygon points="21,32 29,32 25,25" fill="#b91c1c"/>
+      <text x="46" y="36" font-family="{escape(FONT)}" font-size="10.5" fill="#334155">Convergent subduction trench</text>
+      <line x1="12" y1="51" x2="38" y2="51" stroke="#1e293b" stroke-width="2.4" marker-end="url(#arr4b)"/>
+      <text x="46" y="55" font-family="{escape(FONT)}" font-size="10.5" fill="#334155">Plate movement direction</text>
+      <rect x="20" y="61" width="11" height="11" fill="none" stroke="#dc2626" stroke-width="2"/>
+      <text x="46" y="70" font-family="{escape(FONT)}" font-size="10.5" fill="#334155">Study area shown in Figure 4a</text>
+    </g>
+  </g>
+
+  <rect x="{ox:.1f}" y="{oy:.1f}" width="{ox2-ox:.1f}" height="{oy2-oy:.1f}" fill="none" stroke="#475569" stroke-width="1.6"/>
+  <text x="{ox2:.1f}" y="{H - 10}" text-anchor="end" font-family="{escape(FONT)}" font-size="10" fill="#64748b">Coastlines: Natural Earth 1:50m · Plate boundaries: Bird (2002)</text>
+</svg>"""
+
+
+# ------------------------------------------------------------------
+# 11. Figure 4c — Subduction Volcano & Tsunami Mechanism + LDC vs MDC
+# ------------------------------------------------------------------
+def build_fig4c() -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-label="Figure 4c: Subduction Volcano and Tsunami Mechanism and LDC vs MDC Toll Comparison">
+  <defs>
+    {arrow_def("arr4cDark", "#1e293b")}
+    {arrow_def("arr4cRed", "#dc2626")}
+    {arrow_def("arr4cBlue", "#1d4ed8")}
+  </defs>
+  <rect width="840" height="340" fill="#ffffff" rx="12"/>
+  <text x="20" y="25" font-family="{escape(FONT)}" font-size="15.5" font-weight="800" fill="#14223b">Figure 4c — Subduction Volcanoes &amp; Tsunamis: Mechanism and Human Vulnerability</text>
+
+  <!-- LEFT PANEL: Subduction -> Volcano + Tsunami -->
+  <rect x="16" y="40" width="424" height="286" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="228" y="61" text-anchor="middle" font-family="{escape(FONT)}" font-size="12.5" font-weight="800" fill="#991b1b">A. Convergent Subduction → Volcano &amp; Tsunami</text>
+
+  <!-- Ocean & Tsunami wave -->
+  <path d="M 28 140 Q 66 140 86 121 Q 106 140 152 140 L 204 140 L 204 172 L 28 172 Z" fill="#93c5fd"/>
+  <text x="138" y="159" text-anchor="middle" font-family="{escape(FONT)}" font-size="9.5" font-weight="700" fill="#1e3a8a">Seabed uplifts</text>
+  <line x1="82" y1="166" x2="82" y2="129" stroke="#ffffff" stroke-width="2.5" marker-end="url(#arr4cBlue)"/>
+  <path d="M 108 128 L 166 128" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr4cBlue)"/>
+  <text x="137" y="119" text-anchor="middle" font-family="{escape(FONT)}" font-size="9.5" font-weight="800" fill="#1d4ed8">Tsunami</text>
+
+  <!-- Overriding Eurasian Plate + Composite Volcano cone -->
+  <path d="M 192 148 L 222 142 L 270 138 L 314 96 L 326 96 L 368 138 L 426 142 L 426 186 L 192 186 Z" fill="#d6d3c9" stroke="#64748b"/>
+  <!-- Mantle -->
+  <rect x="28" y="186" width="398" height="90" rx="6" fill="#fed7aa"/>
+  <text x="118" y="260" text-anchor="middle" font-family="{escape(FONT)}" font-size="10.5" font-weight="700" fill="#9a3412">Mantle (hot &amp; partial melting)</text>
+
+  <!-- Subducting Indo-Australian Oceanic Crust -->
+  <path d="M 28 171 L 154 171 L 266 266 L 252 276 L 142 190 L 28 190 Z" fill="#334155"/>
+  <text x="92" y="184" text-anchor="middle" font-family="{escape(FONT)}" font-size="9" font-weight="700" fill="#ffffff">Indo-Australian Plate</text>
+  <line x1="56" y1="205" x2="112" y2="205" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arr4cDark)"/>
+  <line x1="176" y1="196" x2="232" y2="242" stroke="#ef4444" stroke-width="2.4" marker-end="url(#arr4cRed)"/>
+
+  <!-- Magma rising into composite volcano -->
+  <path d="M 314 236 C 306 210 315 166 320 100" fill="none" stroke="#dc2626" stroke-width="4" stroke-dasharray="5,3"/>
+  <ellipse cx="320" cy="240" rx="22" ry="11" fill="#dc2626"/>
+  <text x="320" y="264" text-anchor="middle" font-family="{escape(FONT)}" font-size="9.5" font-weight="700" fill="#991b1b">Magma rises</text>
+  <!-- Ash cloud & cone labels -->
+  <ellipse cx="320" cy="80" rx="26" ry="10" fill="#94a3b8" opacity="0.75"/>
+  <text x="320" y="83" text-anchor="middle" font-family="{escape(FONT)}" font-size="9" font-weight="800" fill="#ffffff">Ash &amp; Gas</text>
+  <text x="378" y="114" font-family="{escape(FONT)}" font-size="10" font-weight="800" fill="#991b1b">Composite</text>
+  <text x="378" y="126" font-family="{escape(FONT)}" font-size="10" font-weight="800" fill="#991b1b">Volcano</text>
+  <text x="378" y="160" font-family="{escape(FONT)}" font-size="9.5" font-weight="600" fill="#334155">Eurasian</text>
+  <text x="378" y="172" font-family="{escape(FONT)}" font-size="9.5" font-weight="600" fill="#334155">Plate</text>
+
+  <!-- Summary note left -->
+  <rect x="28" y="284" width="398" height="32" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="227" y="304" text-anchor="middle" font-family="{escape(FONT)}" font-size="9.2" font-weight="700" fill="#991b1b">Primary hazards: pyroclastic flows &amp; lahars (valleys) · Tsunami inundation (low coasts)</text>
+
+  <!-- RIGHT PANEL: Same Cause, Different Toll -->
+  <rect x="452" y="40" width="372" height="286" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="638" y="61" text-anchor="middle" font-family="{escape(FONT)}" font-size="12.5" font-weight="800" fill="#1d4ed8">B. Same Tsunami Cause — Very Different Toll</text>
+
+  <!-- 2004 LDC Card -->
+  <rect x="468" y="74" width="340" height="100" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="480" y="92" font-family="{escape(FONT)}" font-size="11.5" font-weight="800" fill="#991b1b">2004 Indian Ocean Tsunami (LDCs · Indonesia worst)</text>
+  <text x="480" y="114" font-family="{escape(FONT)}" font-size="17" font-weight="800" fill="#b91c1c">227,898</text>
+  <text x="556" y="113" font-family="{escape(FONT)}" font-size="10.5" font-weight="600" fill="#7f1d1d">killed or missing (14 countries)</text>
+  <rect x="480" y="122" width="314" height="10" rx="3" fill="#e2e8f0"/>
+  <rect x="480" y="122" width="314" height="10" rx="3" fill="#b91c1c"/>
+  <text x="480" y="147" font-family="{escape(FONT)}" font-size="9.5" fill="#334155">✗ No regional tsunami warning system in 2004</text>
+  <text x="480" y="162" font-family="{escape(FONT)}" font-size="9.5" fill="#334155">✗ Low public awareness; weak coastal timber/brick housing</text>
+
+  <!-- 2011 MDC Card -->
+  <rect x="468" y="182" width="340" height="96" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="480" y="200" font-family="{escape(FONT)}" font-size="11.5" font-weight="800" fill="#1e3a8a">2011 Japan (Tōhoku) Tsunami (MDC)</text>
+  <text x="480" y="222" font-family="{escape(FONT)}" font-size="17" font-weight="800" fill="#1d4ed8">15,894</text>
+  <text x="546" y="221" font-family="{escape(FONT)}" font-size="10.5" font-weight="600" fill="#1e40af">deaths (~1/14 of 2004 toll)</text>
+  <rect x="480" y="230" width="314" height="10" rx="3" fill="#dbeafe"/>
+  <rect x="480" y="230" width="22" height="10" rx="3" fill="#1d4ed8"/>
+  <text x="480" y="254" font-family="{escape(FONT)}" font-size="9.5" fill="#334155">✓ Rapid tsunami alerts + regular evacuation drills</text>
+  <text x="480" y="269" font-family="{escape(FONT)}" font-size="9.5" fill="#334155">✓ Marked high-ground routes, seawalls &amp; vertical escape</text>
+
+  <!-- Source note -->
+  <rect x="468" y="284" width="340" height="32" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="638" y="304" text-anchor="middle" font-family="{escape(FONT)}" font-size="10" font-weight="700" fill="#92400e">Safe siting requires BOTH high ground AND distance inland</text>
+</svg>"""
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     ne_c, ne_s, pb = load_geo_data()
@@ -943,6 +1592,9 @@ def main():
         "fig3b-hospital-upgrades.svg": build_fig3b(labeled=False),
         "fig3b-earthquake-proof-labeled.svg": build_fig3b(labeled=True),
         "fig0a-plate-boundaries-focus.svg": build_fig0a(),
+        "fig4a-agung-topo-map.svg": build_fig4a(),
+        "fig4b-indonesia-tectonic.svg": build_fig4b(ne_c, pb),
+        "fig4c-volcano-tsunami-mech.svg": build_fig4c(),
     }
 
     for name, svg_text in outputs.items():
